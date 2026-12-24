@@ -1366,6 +1366,8 @@ section.tight {
 .zoo-match b {
     color: var(--text);
     font-weight: 700;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .zoo-note {
@@ -2938,11 +2940,19 @@ details.term .term-body strong {
 .info-list dd,
 .info-list .v {
     flex: 1;
+    min-width: 0;
     color: #cbd5e1;
+    overflow-wrap: anywhere;
 }
 
 .info-list .v b {
     color: #fff;
+}
+
+.info-list .v a {
+    color: var(--cyan);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .tech-cols {

@@ -105,10 +105,7 @@ ai-kepu/
 站点是纯静态页面，**不需要服务器**，任何静态托管都能放：GitHub Pages、Gitee Pages、Cloudflare Pages、Netlify、Vercel 或学校/学院服务器。
 
 1. 把整个 `ai-kepu` 文件夹传到托管平台（如 GitHub Pages 的仓库根目录，或 `docs/` 目录）。
-2. 拿到公网地址后，把这三处的 `zhixi-ai.example.com` 换成真实域名（例如 `https://chenxinyu.github.io/ai-kepu`）：
-   - `sitemap.xml` 里 5 个 `<loc>`
-   - `robots.txt` 的 `Sitemap:` 行
-   - 如需 `rel="canonical"`，在每页 `<head>` 里加一行 `<link rel="canonical" href="真实地址">`
+2. 已部署到 GitHub Pages：**<https://cxyxin317.github.io/ai-kepu/>**（仓库 `cxyxin317/ai-kepu`）。`sitemap.xml` 的 5 个 `<loc>`、`robots.txt` 的 `Sitemap:` 行、5 个页面的 `rel="canonical"` / `og:url` / `og:image` / `twitter:image` 均已写成该线上地址；以后若更换域名或子路径，这几处要同步替换。
 3. 到搜索引擎的站长平台提交网址（提交后一般 1～7 天才会收录）：
    - Bing Webmaster Tools：https://www.bing.com/webmasters
    - Google Search Console：https://search.google.com/search-console

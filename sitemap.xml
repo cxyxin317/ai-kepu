@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 智启 AI · 人工智能科普站 站点地图。部署上线后，请把 zhixi-ai.example.com 换成你的真实域名（如 xxx.github.io/ai-kepu）。 -->
+<!-- 智启 AI · 人工智能科普站 站点地图。线上地址：https://cxyxin317.github.io/ai-kepu/ -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://zhixi-ai.example.com/index.html</loc>
+    <loc>https://cxyxin317.github.io/ai-kepu/index.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://zhixi-ai.example.com/principle.html</loc>
+    <loc>https://cxyxin317.github.io/ai-kepu/principle.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://zhixi-ai.example.com/applications.html</loc>
+    <loc>https://cxyxin317.github.io/ai-kepu/applications.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://zhixi-ai.example.com/quiz.html</loc>
+    <loc>https://cxyxin317.github.io/ai-kepu/quiz.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zhixi-ai.example.com/about.html</loc>
+    <loc>https://cxyxin317.github.io/ai-kepu/about.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>

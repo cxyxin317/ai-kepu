@@ -2,5 +2,5 @@
 User-agent: *
 Allow: /
 
-# 部署上线后，把下面的域名换成真实域名
-Sitemap: https://zhixi-ai.example.com/sitemap.xml
+# 站点地图（线上地址）
+Sitemap: https://cxyxin317.github.io/ai-kepu/sitemap.xml
