@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="关于本站：智启 AI 人工智能科普站的作者信息、技术实现、评分对照、参考资料与版权说明。">
+    <meta name="author" content="陈心渝">
+    <!-- SEO -->
+    <meta name="keywords" content="智启AI,人工智能科普站,HTML5网页设计,期末作业,陈心渝,CSS3,JavaScript,网页设计">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#060a18">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="智启 AI · 人工智能科普站">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="关于本站 · 智启 AI">
+    <meta property="og:description" content="关于本站：智启 AI 人工智能科普站的作者信息、技术实现、评分对照、参考资料与版权说明。">
+    <meta property="og:image" content="assets/poster.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="关于本站 · 智启 AI">
+    <meta name="twitter:description" content="关于本站：智启 AI 人工智能科普站的作者信息、技术实现、评分对照、参考资料与版权说明。">
+    <meta name="twitter:image" content="assets/poster.jpg">
+    <!-- /SEO -->
+    <title>关于本站 · 智启 AI</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": "关于本站 · 智启 AI",
+        "description": "智启 AI 人工智能科普站的作者信息、技术实现、评分对照、参考资料与版权说明。",
+        "inLanguage": "zh-CN",
+        "author": {
+            "@type": "Person",
+            "name": "陈心渝"
+        }
+    }
+    </script>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="智启 AI 首页">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2v6M12 16v6M2 12h6M16 12h6M5.6 5.6l3.8 3.8M14.6 14.6l3.8 3.8M18.4 5.6l-3.8 3.8M9.4 14.6l-3.8 3.8" stroke="#041021" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="12" cy="12" r="3" fill="#041021"/>
+                </svg>
+            </span>
+            <span class="brand-text"><b>智启<span>AI</span></b><small>人工智能科普站</small></span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="siteNav">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" id="siteNav" aria-label="主导航">
+            <a href="index.html">首页</a>
+            <a href="principle.html">AI 原理</a>
+            <a href="applications.html">AI 应用</a>
+            <a href="quiz.html">认知测验</a>
+            <a href="about.html" class="active" aria-current="page">关于本站</a>
+        </nav>
+
+        <a class="btn btn-ghost btn-sm header-cta" href="quiz.html">开始测验</a>
+    </div>
+</header>
+
+<main>
+
+    <!-- ======================= 页首 ======================= -->
+    <section class="page-hero">
+        <div class="wrap">
+            <div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><span>关于本站</span></div>
+            <span class="eyebrow">ABOUT · 关于本站</span>
+            <h1>一个纯手写的<br><span class="grad-text">AI 科普小站</span></h1>
+            <p class="lead">
+                「智启 AI」是《HTML5 网页设计》课程的期末作业。从文字、配色到每一个交互动效，
+                都是在 VS Code 里一行一行写出来的：没有用任何前端框架，没有下载模板，也没有一张外部图片。
+            </p>
+        </div>
+    </section>
+
+    <!-- ======================= 项目信息 + 作者 ======================= -->
+    <section id="info">
+        <div class="wrap">
+            <div class="about-grid">
+                <div class="info-card reveal">
+                    <h3><span class="dot"></span>项目信息</h3>
+                    <dl class="info-list">
+                        <div><dt class="k">网站名称</dt><dd class="v"><b>智启 AI · 人工智能科普站</b></dd></div>
+                        <div><dt class="k">主题方向</dt><dd class="v">AI 科普专题（人工智能是什么、怎么学会、用在哪、边界在哪）</dd></div>
+                        <div><dt class="k">页面数量</dt><dd class="v">5 个页面 + 独立 CSS / JS，互相可跳转</dd></div>
+                        <div><dt class="k">技术栈</dt><dd class="v">HTML5 · CSS3 · 原生 JavaScript（ES5 / ES6），零依赖、零构建</dd></div>
+                        <div><dt class="k">代码规模</dt><dd class="v">约 <b>6,700</b> 行手写代码：HTML 约 2,140 行、CSS 约 3,250 行、JS 约 1,350 行</dd></div>
+                        <div><dt class="k">运行方式</dt><dd class="v">双击 index.html 即可在浏览器中直接打开，无需联网、无需服务器</dd></div>
+                        <div><dt class="k">完成时间</dt><dd class="v">2026 年 12 月</dd></div>
+                    </dl>
+                </div>
+
+                <div class="info-card reveal" style="--d:.1s">
+                    <h3><span class="dot"></span>作者信息</h3>
+                    <dl class="info-list">
+                        <div><dt class="k">姓名</dt><dd class="v"><b>陈心渝</b></dd></div>
+                        <div><dt class="k">班级</dt><dd class="v">移动1班</dd></div>
+                        <div><dt class="k">学号</dt><dd class="v"><b>2535130113</b></dd></div>
+                        <div><dt class="k">课程</dt><dd class="v">《HTML5 网页设计》</dd></div>
+                        <div><dt class="k">提交内容</dt><dd class="v">网站源代码 + 完整演示视频</dd></div>
+                        <div><dt class="k">指导老师</dt><dd class="v">刘春宏</dd></div>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="tech-cols" style="margin-top:28px">
+                <div class="tech-col reveal">
+                    <div class="tc-head"><span>01 / HTML5</span><span>结构层</span></div>
+                    <h3>语义化结构与多媒体</h3>
+                    <ul>
+                        <li><b>语义标签</b>：<code>header / nav / main / section / article / footer</code>，全站统一页头页脚</li>
+                        <li><b>超链接</b>：5 个页面互跳 + 锚点定位（如 <code>#neuron</code>、<code>#art</code>）、页脚快速入口</li>
+                        <li><b>表单</b>：单选、文本框、邮箱，配合 <code>label</code>、<code>aria-*</code>、<code>novalidate</code></li>
+                        <li><b>多媒体</b>：<code>&lt;video&gt;</code> 科普短片（逐帧生成 + 配乐）+ 自定义封面 + 字幕说明 + 语音朗读按钮</li>
+                        <li><b>图形</b>：内联 <code>&lt;svg&gt;</code> 神经网络结构图、品牌标志与 <code>canvas</code> 生成艺术</li>
+                    </ul>
+                </div>
+
+                <div class="tech-col reveal" style="--d:.1s">
+                    <div class="tc-head"><span>02 / CSS3</span><span>表现层</span></div>
+                    <h3>样式、布局与图形变形</h3>
+                    <ul>
+                        <li><b>自定义属性</b>：<code>:root</code> 统一管理色板、字体、圆角、阴影</li>
+                        <li><b>布局</b>：Flex 导航 / 卡片，Grid 网格 / 时间轴 / 三栏对比，<code>position: fixed</code> 导航与回顶按钮，<code>z-index</code> 层级</li>
+                        <li><b>盒模型</b>：<code>box-sizing</code>、内边距、边框、圆角、多层阴影与渐变</li>
+                        <li><b>图形变形</b>：3D 翻转卡片（<code>perspective + rotateY</code>）、悬浮卡片上移、按钮箭头位移、SVG 神经元与圆环旋转</li>
+                        <li><b>动画</b>：<code>@keyframes</code> 呼吸光晕、轨道旋转、脉冲点、抖动提示；<code>conic-gradient</code> 分数圆环</li>
+                        <li><b>响应式</b>：1080 / 920 / 640 三档断点，手机端折叠菜单</li>
+                    </ul>
+                </div>
+
+                <div class="tech-col reveal" style="--d:.2s">
+                    <div class="tc-head"><span>03 / JAVASCRIPT</span><span>交互层</span></div>
+                    <h3>原生 DOM 与事件</h3>
+                    <ul>
+                        <li><b>DOM 操作</b>：动态生成 6 道题目与选项、筛选应用卡片、翻转卡片切换类名</li>
+                        <li><b>事件</b>：<code>click</code>、<code>input</code>、<code>change</code>、<code>submit</code>、<code>keydown</code>、<code>scroll</code>、<code>IntersectionObserver</code></li>
+                        <li><b>表单验证</b>：昵称长度、邮箱正则、必答题检查，逐项错误提示 + 无障碍属性 + 自动滚动定位</li>
+                        <li><b>数据驱动</b>：成绩计算、等级判定、逐题解析、再测一次（<code>retryBtn</code>）</li>
+                        <li><b>Canvas</b>：首页神经网络粒子背景 + 4 套生成艺术算法（星云 / 极光 / 落日 / 深海）</li>
+                        <li><b>Web API</b>：<code>speechSynthesis</code> 语音朗读科普旁白、<code>IntersectionObserver</code> 滚动显现</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= 评分对照 ======================= -->
+    <section id="rubric" style="background:rgba(255,255,255,.012);border-block:1px solid rgba(148,163,184,.08)">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">01 / SELF CHECK</span>
+                <h2 class="sec-title">对照评分表，每一项都做了</h2>
+                <p class="sec-desc">下面是课程考核要求与本网站的具体实现，方便老师与同学快速核对。</p>
+            </div>
+
+            <div class="reveal" style="overflow-x:auto">
+                <table class="ref-table">
+                    <thead>
+                        <tr><th>考核项</th><th>评分要求</th><th>本网站的对应实现</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>主题和结构</b></td>
+                            <td>主题明确、弘扬社会主义核心价值观；目录结构清晰、文件命名规范、代码书写规范</td>
+                            <td>「AI 科普」主题鲜明，强调「以人为本、善用 AI、核实信息」；<code>index / principle / applications / quiz / about</code> 五个页面 + <code>css/ js/ assets/</code> 分目录；类名语义化，JS 统一使用 IIFE 与严格模式，无内联事件</td>
+                        </tr>
+                        <tr>
+                            <td><b>界面设计</b></td>
+                            <td>界面美观程度、布局协调、用户体验等</td>
+                            <td>深空渐变 + 青紫粉霓虹点缀，统一的圆角卡片与阴影体系；导航当前页高亮、阅读进度条、滚动淡入、回到顶部、移动端折叠菜单；全站键盘可操作、带 <code>aria</code> 标注</td>
+                        </tr>
+                        <tr>
+                            <td><b>功能实现</b></td>
+                            <td>HTML5 页面结构设计（标签、表单、超链接、多媒体等应用）</td>
+                            <td>语义化标签；测验表单（输入框、单选、提交/重置）；全站超链接与锚点；<code>&lt;video&gt;</code> 科普短片；内联 SVG 与 canvas</td>
+                        </tr>
+                        <tr>
+                            <td><b>功能实现</b></td>
+                            <td>CSS3 页面样式设计（字体、颜色、背景、边框、动画等样式设计）</td>
+                            <td>渐变文字与渐变描边、多层背景光晕、阴影与边框、<code>@keyframes</code> 呼吸/旋转/脉冲/上浮、阅读进度条、按钮悬停动效</td>
+                        </tr>
+                        <tr>
+                            <td><b>功能实现</b></td>
+                            <td>CSS3 布局设计（盒模型、浮动、定位等技术应用）</td>
+                            <td>Flex 与 Grid 为主；<code>position: fixed</code>（页头、回到顶部、Canvas 背景）、<code>absolute</code>（装饰圆环、角标）、<code>z-index</code> 层叠；卡片阴影、内边距与圆角贯穿全站，时常用到盒模型</td>
+                        </tr>
+                        <tr>
+                            <td><b>功能实现</b></td>
+                            <td>JavaScript 交互效果实现（事件处理、DOM 操作、表单验证等）</td>
+                            <td>神经元实验室（滑块计算 + 实时判定）、3D 翻转卡、应用分类筛选、AI 生成艺术（Canvas）、<code>speechSynthesis</code> 朗读；测验动态出题、三项验证、计分、逐题解析、再测一次</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="gen-card weak reveal" style="margin-top:26px">
+                <div class="gc-top"><h3>目录结构</h3><span class="tag">TREE</span></div>
+                <pre class="formula" style="margin-top:12px">ai-kepu/
+├── index.html            首页
+├── principle.html        AI 原理（神经元实验室 / 神经网络结构图 / 下一个词预测）
+├── applications.html     AI 应用（分类筛选 / AI 生成艺术 / 科普短片）
+├── quiz.html             AI 认知测验（表单验证 / 计分 / 解析）
+├── about.html            关于本站（技术实现 / 评分对照 / 参考资料）
+├── css/style.css         全站样式
+├── js/main.js            公共交互（进度条 / 导航 / 滚动动画 / 数字增长）
+├── js/hero.js            首页神经网络粒子 Canvas
+├── js/interactive.js     神经元实验室 / 结构图 / 筛选 / 生成艺术 / 朗读
+├── js/quiz.js            测验题库、验证与成绩单
+├── assets/favicon.svg    网站图标
+├── assets/ai-intro.mp4   科普短片（原创逐帧生成 + 配乐）
+├── assets/poster.jpg     短片封面
+├── README.md             项目说明
+├── sitemap.xml           站点地图（SEO）
+└── robots.txt            搜索引擎抓取规则（SEO）</pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= 参考资料 ======================= -->
+    <section id="references">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">02 / REFERENCES</span>
+                <h2 class="sec-title">参考资料与版权说明</h2>
+                <p class="sec-desc">科普内容参考了以下公开资料，仅用于事实核对，未复制任何文字、图片或代码。</p>
+            </div>
+
+            <div class="reveal" style="overflow-x:auto">
+                <table class="ref-table">
+                    <thead>
+                        <tr><th>资料</th><th>来源</th><th>在本站中的用途</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>MDN Web Docs（中文）</b></td>
+                            <td><a href="https://developer.mozilla.org/zh-CN/" target="_blank" rel="noopener noreferrer">developer.mozilla.org</a></td>
+                            <td>核对 HTML / CSS / JavaScript API 的用法（<code>IntersectionObserver</code>、<code>speechSynthesis</code>、<code>canvas</code> 等）</td>
+                        </tr>
+                        <tr>
+                            <td><b>W3C HTML &amp; CSS 规范</b></td>
+                            <td><a href="https://www.w3.org/TR/" target="_blank" rel="noopener noreferrer">w3.org/TR</a></td>
+                            <td>语义化标签与无障碍属性的写法依据</td>
+                        </tr>
+                        <tr>
+                            <td><b>《计算机器与智能》</b>（A. M. Turing, 1950）</td>
+                            <td>Mind, 59(236): 433–460</td>
+                            <td>「图灵测试」的时间与出处</td>
+                        </tr>
+                        <tr>
+                            <td><b>达特茅斯会议（1956）</b>历史资料</td>
+                            <td>Dartmouth College 公开档案</td>
+                            <td>「人工智能」一词的提出背景</td>
+                        </tr>
+                        <tr>
+                            <td><b>诺贝尔奖官方公告</b></td>
+                            <td><a href="https://www.nobelprize.org/" target="_blank" rel="noopener noreferrer">nobelprize.org</a></td>
+                            <td>2024 年物理学奖、化学奖与 AI 相关的获奖信息</td>
+                        </tr>
+                        <tr>
+                            <td><b>DeepMind AlphaFold 公开资料</b></td>
+                            <td><a href="https://deepmind.google/technologies/alphafold/" target="_blank" rel="noopener noreferrer">deepmind.google</a></td>
+                            <td>蛋白质结构预测应用的说明</td>
+                        </tr>
+                        <tr>
+                            <td><b>IT之家《AI 大模型周榜》</b>（2026-12-07，Arena 第 49 周）</td>
+                            <td><a href="https://www.ithome.com/0/1038/082.htm" target="_blank" rel="noopener noreferrer">ithome.com</a></td>
+                            <td>首页「主流大模型图鉴」中各模型的 Arena 排名与价格</td>
+                        </tr>
+                        <tr>
+                            <td><b>央广网《盘点 2026 年国产大模型十大进展》</b>（2026-12-23）</td>
+                            <td><a href="https://tech.cnr.cn/techgd/20261223/t20261223_527913513.shtml" target="_blank" rel="noopener noreferrer">tech.cnr.cn</a></td>
+                            <td>国产大模型（Kimi K3、Qwen、GLM、混元、文心等）的发布时间与参数</td>
+                        </tr>
+                        <tr>
+                            <td><b>Anthropic 官网 · Claude Opus 5.5</b>（2026-09-22）</td>
+                            <td><a href="https://www.anthropic.com/" target="_blank" rel="noopener noreferrer">anthropic.com</a></td>
+                            <td>Claude Opus 5.5 的发布时间、价格与能力说明</td>
+                        </tr>
+                        <tr>
+                            <td><b>OpenAI Model Release Notes</b> 等厂商公开文档</td>
+                            <td><a href="https://help.openai.com/en/articles/9624314-model-release-notes" target="_blank" rel="noopener noreferrer">help.openai.com</a></td>
+                            <td>GPT-6.3 Astra 等模型的发布时间与上下文长度</td>
+                        </tr>
+                        <tr>
+                            <td><b>Faded Light — Pylot</b>（专辑《Solai》，2019）</td>
+                            <td>QQ 音乐（正版音源）</td>
+                            <td>科普短片背景音乐，仅用于课程作业非商业展示，版权归原作者及发行方所有</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="license-note reveal">
+                <b>原创声明：</b>本站的页面结构、配色方案、全部文字内容、SVG 图标、Canvas 生成艺术与科普短片的画面，均为作者本人原创或由代码当场生成；
+                除各 AI 厂商公开的官方品牌标志（见下方说明）外，未下载、未引用任何第三方网站模板、图片素材、字体文件或开源代码库；各页面的「大模型图鉴」中出现的 ChatGPT/OpenAI、Claude/Anthropic、Gemini/Google、DeepSeek、通义千问、Kimi、智谱 GLM、豆包、MiniMax、腾讯混元、百度文心、可灵等名称与标志，均取自各厂商官方网站公开的图标（favicon / 品牌图标），仅用于识别、介绍与评论，版权归各自厂商所有，本站与各厂商无隶属、合作或背书关系。
+                唯一的外部素材是短片的背景音乐——Pylot 的《Faded Light》（专辑《Solai》，源自 QQ 音乐正版音源），仅用于课程作业的非商业展示，版权归原作者与发行方所有，特此注明。
+                页面中的表情符号由操作系统自带字体渲染（Unicode Emoji），不属于图片素材；大模型相关数据整理自公开报道与厂商官网，已尽量标注出处。
+                科普文字已尽量通俗、准确，如有疏漏欢迎指正；内容仅用于课程学习与科普交流。
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= 制作过程 ======================= -->
+    <section id="process" style="background:rgba(255,255,255,.012);border-block:1px solid rgba(148,163,184,.08)">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">03 / HOW IT WAS BUILT</span>
+                <h2 class="sec-title">这个网站是怎么做出来的</h2>
+            </div>
+
+            <div class="steps">
+                <div class="step reveal">
+                    <div class="num">01</div>
+                    <div class="ico" aria-hidden="true">🧭</div>
+                    <h3>定主题与结构</h3>
+                    <p>先想清楚：一个完全不懂 AI 的人，最该知道什么？于是定了「是什么 → 怎么学会 → 用在哪 → 测一测」的顺序，5 个页面一条线。</p>
+                </div>
+                <div class="step reveal" style="--d:.08s">
+                    <div class="num">02</div>
+                    <div class="ico" aria-hidden="true">🎨</div>
+                    <h3>设计视觉系统</h3>
+                    <p>选了深空底色 + 青紫粉霓虹渐变，先用 CSS 变量把颜色、字体、圆角、阴影固定下来，保证五个页面长得像“一家人”。</p>
+                </div>
+                <div class="step reveal" style="--d:.16s">
+                    <div class="num">03</div>
+                    <div class="ico" aria-hidden="true">⚙️</div>
+                    <h3>写页面与交互</h3>
+                    <p>每个页面都配了“能用眼睛看、能用手玩”的交互：拖滑块看神经元判断、翻卡片看应用、按分类筛应用、现场生成艺术画、做 6 道题拿成绩单。</p>
+                </div>
+                <div class="step reveal" style="--d:.24s">
+                    <div class="num">04</div>
+                    <div class="ico" aria-hidden="true">🔍</div>
+                    <h3>自测与打磨</h3>
+                    <p>用无头浏览器逐页截图检查布局，逐条走验证流程（空提交、非法邮箱、未答完）、检查 5 个页面之间的跳转，并做了手机端适配。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= CTA ======================= -->
+    <section class="tight">
+        <div class="wrap">
+            <div class="cta-band reveal">
+                <span class="eyebrow" style="justify-content:center">THANKS</span>
+                <h2>感谢浏览，欢迎从第一页开始逛起</h2>
+                <p>如果只看了这一页，建议回到首页，跟着「AI 原理 → AI 应用 → 认知测验」的路线体验一遍。</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="index.html">回到首页 <span class="arr">→</span></a>
+                    <a class="btn btn-ghost" href="quiz.html">直接去做测验</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <div class="footer-brand">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2v6M12 16v6M2 12h6M16 12h6M5.6 5.6l3.8 3.8M14.6 14.6l3.8 3.8M18.4 5.6l-3.8 3.8M9.4 14.6l-3.8 3.8" stroke="#041021" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="3" fill="#041021"/>
+                    </svg>
+                </span>
+                <span class="brand-text"><b>智启<span>AI</span></b><small>人工智能科普站</small></span>
+            </a>
+            <p>把人工智能讲清楚：它从哪来、怎么学会、用在哪，以及它还不擅长什么。</p>
+            <div class="footer-badges">
+                <span>纯手写 HTML5</span><span>零第三方库</span><span>品牌图标归厂商</span>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>站点导航</h4>
+            <a href="index.html">首页</a>
+            <a href="principle.html">AI 原理</a>
+            <a href="applications.html">AI 应用</a>
+            <a href="quiz.html">认知测验</a>
+            <a href="about.html">关于本站</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>本页内容</h4>
+            <a href="#info">项目与作者信息</a>
+            <a href="#rubric">评分对照</a>
+            <a href="#references">参考资料</a>
+            <a href="#process">制作过程</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>关于本站</h4>
+            <p>《HTML5 网页设计》课程期末作业<br>主题：AI 科普专题<br>作者：陈心渝 · 移动1班 · 2535130113</p>
+        </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+        <span>© <span id="year">2026</span> 智启 AI · 人工智能科普站</span>
+        <span>科普内容仅供学习交流，不构成专业建议</span>
+    </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+</body>
+</html>

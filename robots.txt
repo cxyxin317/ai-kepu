@@ -1,0 +1,6 @@
+# 智启 AI · 人工智能科普站
+User-agent: *
+Allow: /
+
+# 部署上线后，把下面的域名换成真实域名
+Sitemap: https://zhixi-ai.example.com/sitemap.xml

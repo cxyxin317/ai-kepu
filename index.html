@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="智启 AI · 人工智能科普站：用 5 个页面讲清楚人工智能是什么、怎么学会、用在哪里，以及它还不擅长什么。陈心渝 · 移动1班 · 2535130113">
+    <meta name="author" content="陈心渝">
+    <!-- SEO -->
+    <meta name="keywords" content="人工智能,AI科普,人工智能是什么,机器学习,深度学习,神经网络,大语言模型,ChatGPT,Claude,Gemini,DeepSeek,AI原理,AI应用,智启AI">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#060a18">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="智启 AI · 人工智能科普站">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="智启 AI · 人工智能科普站">
+    <meta property="og:description" content="智启 AI · 人工智能科普站：用 5 个页面讲清楚人工智能是什么、怎么学会、用在哪里，以及它还不擅长什么。陈心渝 · 移动1班 · 2535130113">
+    <meta property="og:image" content="assets/poster.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="智启 AI · 人工智能科普站">
+    <meta name="twitter:description" content="智启 AI · 人工智能科普站：用 5 个页面讲清楚人工智能是什么、怎么学会、用在哪里，以及它还不擅长什么。陈心渝 · 移动1班 · 2535130113">
+    <meta name="twitter:image" content="assets/poster.jpg">
+    <!-- /SEO -->
+    <title>智启 AI · 人工智能科普站</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/hero.js" defer></script>
+    <script src="js/interactive.js" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "智启 AI · 人工智能科普站",
+        "alternateName": "智启 AI",
+        "description": "用 5 个页面讲清楚人工智能是什么、怎么学会、用在哪里，以及它还不擅长什么。",
+        "inLanguage": "zh-CN",
+        "author": {
+            "@type": "Person",
+            "name": "陈心渝"
+        }
+    }
+    </script>
+</head>
+<body>
+
+<!-- 阅读进度条 -->
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ======================= 页头 ======================= -->
+<header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="智启 AI 首页">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2v6M12 16v6M2 12h6M16 12h6M5.6 5.6l3.8 3.8M14.6 14.6l3.8 3.8M18.4 5.6l-3.8 3.8M9.4 14.6l-3.8 3.8" stroke="#041021" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="12" cy="12" r="3" fill="#041021"/>
+                </svg>
+            </span>
+            <span class="brand-text">
+                <b>智启<span>AI</span></b>
+                <small>人工智能科普站</small>
+            </span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="siteNav">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" id="siteNav" aria-label="主导航">
+            <a href="index.html" class="active" aria-current="page">首页</a>
+            <a href="principle.html">AI 原理</a>
+            <a href="applications.html">AI 应用</a>
+            <a href="quiz.html">认知测验</a>
+            <a href="about.html">关于本站</a>
+        </nav>
+
+        <a class="btn btn-ghost btn-sm header-cta" href="quiz.html">开始测验</a>
+    </div>
+</header>
+
+<main>
+
+    <!-- ======================= Hero ======================= -->
+    <section class="hero" id="top" aria-label="首页主视觉">
+        <canvas id="neural" aria-hidden="true"></canvas>
+
+        <div class="wrap">
+            <div class="hero-copy">
+                <span class="hero-badge"><i class="dot"></i>AI 科普专题 · 2026</span>
+                <h1>人工智能，<br>究竟是怎么<span class="grad-text">“思考”</span>的？</h1>
+                <p class="lead">
+                    从 1956 年达特茅斯会议上的一个名字，到今天能写诗、画画、看病的智能助手——
+                    这一次，我们用 5 个页面，把 AI 的来龙去脉看个明白。
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="principle.html">拆开 AI 的黑箱 <span class="arr">→</span></a>
+                    <a class="btn btn-ghost" href="quiz.html">测测我的 AI 认知</a>
+                </div>
+                <div class="hero-meta">
+                    <span><i></i>5 个原创页面</span>
+                    <span><i></i>纯手写 HTML5 / CSS3 / JS</span>
+                    <span><i></i>零第三方库 · 品牌图标归厂商</span>
+                </div>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <div class="orb-glow"></div>
+                <div class="ring r1"></div>
+                <div class="ring r2"></div>
+                <div class="ring r3"></div>
+                <div class="orb-core"><span>AI</span></div>
+                <span class="orb-chip c1">机器学习 <b>· ML</b></span>
+                <span class="orb-chip c2">深度学习 <b>· DL</b></span>
+                <span class="orb-chip c3">计算机视觉 <b>· CV</b></span>
+                <span class="orb-chip c4">大语言模型 <b>· LLM</b></span>
+            </div>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+            <span class="mouse"></span>
+            <span>SCROLL</span>
+        </div>
+    </section>
+
+    <!-- ======================= 数字看 AI ======================= -->
+    <section class="tight" aria-label="关键数字">
+        <div class="wrap">
+            <div class="stats">
+                <div class="stat reveal">
+                    <b><span data-count="1956">1956</span></b>
+                    <span>AI 元年</span>
+                    <small>DARTMOUTH 会议正式提出“人工智能”</small>
+                </div>
+                <div class="stat reveal" style="--d:.08s">
+                    <b><span data-count="70">70</span><span class="plus">+</span></b>
+                    <span>年发展历程</span>
+                    <small>从符号主义、专家系统到大模型</small>
+                </div>
+                <div class="stat reveal" style="--d:.16s">
+                    <b><span data-count="3">3</span></b>
+                    <span>大核心要素</span>
+                    <small>数据 · 算法 · 算力</small>
+                </div>
+                <div class="stat reveal" style="--d:.24s">
+                    <b><span data-count="8">8</span></b>
+                    <span>个里程碑事件</span>
+                    <small>一条时间轴，看懂 AI 简史</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= 什么是 AI ======================= -->
+    <section id="what">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">01 / WHAT IS AI</span>
+                <h2 class="sec-title">一分钟读懂：<br>人工智能到底是什么？</h2>
+            </div>
+
+            <div class="def-grid" style="margin-top:48px">
+                <div class="reveal">
+                    <p class="def-lead">
+                        人工智能（Artificial Intelligence，简称 <strong>AI</strong>），是让机器模拟人类的
+                        <strong>感知、学习、推理与决策</strong>能力的技术。它不是让机器“产生意识”，
+                        而是让机器<mark>从数据中找到规律</mark>，再用规律去完成识别、预测与创造。
+                    </p>
+                    <div class="def-points">
+                        <div class="def-point"><i>01</i><span><strong>感知</strong>：看懂图片、听懂语音、识别文字，把现实世界变成计算机能处理的信息。</span></div>
+                        <div class="def-point"><i>02</i><span><strong>学习</strong>：从大量样本中总结规律，而不是把每一条规则都手写进程序里。</span></div>
+                        <div class="def-point"><i>03</i><span><strong>决策</strong>：用学到的规律做预测、生成内容，甚至控制车辆与机械臂。</span></div>
+                    </div>
+                </div>
+
+                <div class="gen-stack">
+                    <article class="gen-card weak reveal" style="--d:.1s">
+                        <div class="gc-top">
+                            <h3>弱人工智能 · 今天</h3>
+                            <span class="tag">NARROW AI</span>
+                        </div>
+                        <p>只能在特定任务上表现出色：下棋、识图、翻译、写代码……我们日常用到的大模型都属于这一类。它很强，但只在“自己的赛道”里强。</p>
+                    </article>
+                    <article class="gen-card strong reveal" style="--d:.2s">
+                        <div class="gc-top">
+                            <h3>强人工智能 · 未来</h3>
+                            <span class="tag violet">AGI · 探索中</span>
+                        </div>
+                        <p>能像人一样跨领域学习、迁移与推理，具备通用的问题解决能力。目前还没有实现，是许多实验室的研究目标。</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= AI 的三大能力（3D 翻转卡） ======================= -->
+    <section id="abilities" style="background:rgba(255,255,255,.012);border-block:1px solid rgba(148,163,184,.08)">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">02 / CORE ABILITIES</span>
+                <h2 class="sec-title">AI 的三大能力</h2>
+                <p class="sec-desc">把鼠标移到卡片上（手机可直接点击），卡片会 3D 翻转，看看每种能力背后都有哪些真实应用。</p>
+            </div>
+
+            <div class="flip-grid">
+                <div class="flip reveal" tabindex="0" role="button" aria-label="计算机视觉：悬停或按回车翻面查看详情">
+                    <div class="flip-inner">
+                        <div class="flip-face front">
+                            <div class="flip-icon" aria-hidden="true">👁️</div>
+                            <div>
+                                <h3>计算机视觉</h3>
+                                <div class="en">Computer Vision</div>
+                                <p>让机器“看见”并理解图像与视频里的内容。</p>
+                            </div>
+                            <span class="flip-hint">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                悬停 / 点击翻面
+                            </span>
+                        </div>
+                        <div class="flip-face back">
+                            <h4>典型应用</h4>
+                            <ul>
+                                <li>人脸识别与手机解锁</li>
+                                <li>医学影像辅助诊断（CT、X 光）</li>
+                                <li>自动驾驶感知路况与行人</li>
+                                <li>工厂产线上的瑕疵检测</li>
+                            </ul>
+                            <p class="back-tip">背后技术：卷积神经网络（CNN）、视觉 Transformer。让机器先“看见”，才能“看懂”。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip reveal" style="--d:.1s" tabindex="0" role="button" aria-label="自然语言处理：悬停或按回车翻面查看详情">
+                    <div class="flip-inner">
+                        <div class="flip-face front">
+                            <div class="flip-icon" aria-hidden="true">💬</div>
+                            <div>
+                                <h3>自然语言处理</h3>
+                                <div class="en">Natural Language Processing</div>
+                                <p>让机器听懂、读懂，并能生成人类的语言。</p>
+                            </div>
+                            <span class="flip-hint">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                悬停 / 点击翻面
+                            </span>
+                        </div>
+                        <div class="flip-face back">
+                            <h4>典型应用</h4>
+                            <ul>
+                                <li>语音助手与语音输入</li>
+                                <li>机器翻译、实时字幕</li>
+                                <li>大语言模型对话与写作</li>
+                                <li>垃圾邮件与风险内容识别</li>
+                            </ul>
+                            <p class="back-tip">背后技术：词向量、注意力机制、Transformer 架构。语言，是 AI 理解世界的一把钥匙。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip reveal" style="--d:.2s" tabindex="0" role="button" aria-label="生成式 AI：悬停或按回车翻面查看详情">
+                    <div class="flip-inner">
+                        <div class="flip-face front">
+                            <div class="flip-icon" aria-hidden="true">🎨</div>
+                            <div>
+                                <h3>生成式 AI</h3>
+                                <div class="en">Generative AI</div>
+                                <p>让机器根据提示，创造全新的文字、图片、音乐与视频。</p>
+                            </div>
+                            <span class="flip-hint">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                悬停 / 点击翻面
+                            </span>
+                        </div>
+                        <div class="flip-face back">
+                            <h4>典型应用</h4>
+                            <ul>
+                                <li>输入文字生成图片、海报与插画</li>
+                                <li>代码补全与程序调试助手</li>
+                                <li>AI 作曲、配音与短视频生成</li>
+                                <li>长文写作、摘要与润色</li>
+                            </ul>
+                            <p class="back-tip">背后技术：扩散模型（Diffusion）、生成对抗网络（GAN）、自回归大模型。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= 时间轴 ======================= -->
+    <section id="timeline">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">03 / TIMELINE</span>
+                <h2 class="sec-title">从 1950 到 2024：<br>AI 大事记</h2>
+                <p class="sec-desc">AI 并不是突然出现的“黑科技”。它经历过两次热潮、两次低谷，才走到今天。</p>
+            </div>
+
+            <div class="timeline">
+                <div class="tl-item reveal">
+                    <div class="tl-card">
+                        <div class="tl-year">1950</div>
+                        <h3>图灵测试</h3>
+                        <p>艾伦·图灵在论文《计算机器与智能》中提出一个著名的问题：“机器能思考吗？”并给出了测试方法——如果人类分不清对话的另一端是人还是机器，就可以认为机器会“思考”。</p>
+                        <span class="tl-tag">01 / 08</span>
+                    </div>
+                </div>
+
+                <div class="tl-item reveal">
+                    <div class="tl-card">
+                        <div class="tl-year">1956</div>
+                        <h3>达特茅斯会议</h3>
+                        <p>麦卡锡、明斯基、香农等学者在达特茅斯学院聚会，正式提出“人工智能（Artificial Intelligence）”一词，AI 从此成为一门独立学科。</p>
+                        <span class="tl-tag">02 / 08</span>
+                    </div>
+                </div>
+
+                <div class="tl-item reveal">
+                    <div class="tl-card">
+                        <div class="tl-year">1997</div>
+                        <h3>深蓝战胜国际象棋冠军</h3>
+                        <p>IBM 的“深蓝”以 3.5 : 2.5 战胜国际象棋世界冠军卡斯帕罗夫，这是机器第一次在正式比赛中击败国际象棋顶尖人类棋手。</p>
+                        <span class="tl-tag">03 / 08</span>
+                    </div>
+                </div>
+
+                <div class="tl-item reveal">
+                    <div class="tl-card">
+                        <div class="tl-year">2006</div>
+                        <h3>深度学习兴起</h3>
+                        <p>杰弗里·辛顿等人提出深度信念网络的训练方法，让深层神经网络重新变得可训练，神经网络研究迎来复兴。</p>
+                        <span class="tl-tag">04 / 08</span>
+                    </div>
+                </div>
+
+                <div class="tl-item reveal">
+                    <div class="tl-card">
+                        <div class="tl-year">2012</div>
+                        <h3>AlexNet 夺冠 ImageNet</h3>
+                        <p>深度卷积神经网络 AlexNet 在 ImageNet 图像识别竞赛中大幅领先对手，让全世界看到了深度学习的威力。</p>
+                        <span class="tl-tag">05 / 08</span>
+                    </div>
+                </div>
+
+                <div class="tl-item reveal">
+                    <div class="tl-card">
+                        <div class="tl-year">2016</div>
+                        <h3>AlphaGo 战胜李世石</h3>
+                        <p>DeepMind 的 AlphaGo 以 4 : 1 战胜围棋世界冠军李世石，围棋曾被认为是机器最难攻克的棋类之一。</p>
+                        <span class="tl-tag">06 / 08</span>
+                    </div>
+                </div>
+
+                <div class="tl-item reveal">
+                    <div class="tl-card">
+                        <div class="tl-year">2022</div>
+                        <h3>ChatGPT 发布</h3>
+                        <p>基于大语言模型的对话产品 ChatGPT 上线，两个月用户突破一亿，生成式 AI 第一次真正走进普通人的生活。</p>
+                        <span class="tl-tag">07 / 08</span>
+                    </div>
+                </div>
+
+                <div class="tl-item reveal">
+                    <div class="tl-card">
+                        <div class="tl-year">2024</div>
+                        <h3>诺贝尔奖里的 AI</h3>
+                        <p>霍普菲尔德与辛顿获得诺贝尔物理学奖；贝克、哈萨比斯与江珀因蛋白质结构预测获得诺贝尔化学奖。AI 正在成为科学研究的新工具。</p>
+                        <span class="tl-tag">08 / 08</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= 主流大模型图鉴 ======================= -->
+    <section id="models">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">04 / KNOW THE MODELS</span>
+                <h2 class="sec-title">AI 界的“顶流”都有谁？<br>主流大模型图鉴</h2>
+                <p class="sec-desc">ChatGPT、Claude、Gemini、DeepSeek……2026 年的科技圈天天都能听到这些名字。它们分别出自谁家、各有什么绝活？一口气认清海外“四巨头”和一群国产新势力。</p>
+            </div>
+
+            <div class="zoo-grid">
+                <article class="zoo-card reveal" style="--c1:#10a37f;--c2:#22d3ee">
+                    <div class="zoo-top">
+                        <div class="zoo-ico"><img src="assets/logos/openai.png" alt="OpenAI 标志"></div>
+                        <div>
+                            <div class="zoo-org">OpenAI · 美国</div>
+                            <div class="zoo-name">ChatGPT <span class="zoo-tag">全能六边形</span></div>
+                        </div>
+                    </div>
+                    <p class="zoo-now">当家旗舰：<b>GPT-6.3 Astra</b>（2026 年 12 月上线 API，上下文约 105 万 token）</p>
+                    <ul class="zoo-list">
+                        <li><b>家族成员</b>：GPT-6.2 Astra / Sol、GPT-5.6 Luna；画画有 GPT Image 2.5</li>
+                        <li><b>看家本领</b>：聊天写作、日常问答、写代码（Codex）、AI 生图</li>
+                        <li><b>人设</b>：最像“什么都能干”的万能助手，写周报、改代码、做图一个 App 搞定</li>
+                    </ul>
+                    <div class="zoo-pick"><b>适合你</b>：想用一个产品覆盖聊天、写稿、做图、写代码的日常需求。</div>
+                </article>
+
+                <article class="zoo-card reveal" style="--c1:#f59e0b;--c2:#f472b6;--d:.08s">
+                    <div class="zoo-top">
+                        <div class="zoo-ico"><img src="assets/logos/anthropic.png" alt="Anthropic 标志"></div>
+                        <div>
+                            <div class="zoo-org">Anthropic · 美国</div>
+                            <div class="zoo-name">Claude <span class="zoo-tag">代码搭子</span></div>
+                        </div>
+                    </div>
+                    <p class="zoo-now">当家旗舰：<b>Claude Opus 5.5</b>（2026-09-22 发布，Claude 5.5 家族首款，约 $4 / $20 每百万 token）</p>
+                    <ul class="zoo-list">
+                        <li><b>家族成员</b>：Claude Sonnet 5.5、Claude Fable 5.2；上下文可达 100 万 token</li>
+                        <li><b>看家本领</b>：写代码（Arena 前端开发榜第一）、读长文档、让 AI 自己动手完成多步任务（Agent）</li>
+                        <li><b>一个亮点</b>：Opus 5.5 比上一代 Opus 5 便宜约 40%，还有最高约 2.5 倍速的快速模式</li>
+                    </ul>
+                    <div class="zoo-pick"><b>适合你</b>：写项目、改 Bug、读长文档、让 AI 自己动手干活。</div>
+                </article>
+
+                <article class="zoo-card reveal" style="--c1:#3b82f6;--c2:#22d3ee;--d:.06s">
+                    <div class="zoo-top">
+                        <div class="zoo-ico"><img src="assets/logos/gemini.svg" alt="Google Gemini 标志"></div>
+                        <div>
+                            <div class="zoo-org">Google DeepMind · 美国</div>
+                            <div class="zoo-name">Gemini <span class="zoo-tag">多模态卷王</span></div>
+                        </div>
+                    </div>
+                    <p class="zoo-now">当家旗舰：<b>Gemini 4 系列</b>（Carbon / Argon / Neon —— Arena 综合榜前三全是它）</p>
+                    <ul class="zoo-list">
+                        <li><b>家族成员</b>：Gemini 4 Carbon、Argon、Neon、Hydrogen；上一代是 Gemini 3.5 Flash、3.1 Pro</li>
+                        <li><b>看家本领</b>：文字、图片、音频、视频一起理解；100 万 token 长上下文；生图有 Nano Banana 2.1，视频有 Gemini Omni</li>
+                        <li><b>人设</b>：想让 AI “看懂”图片和视频，找它准没错</li>
+                    </ul>
+                    <div class="zoo-pick"><b>适合你</b>：长视频 / 长文档理解、多模态创作、配合搜索查资料。</div>
+                </article>
+
+                <article class="zoo-card reveal" style="--c1:#6366f1;--c2:#c084fc;--d:.14s">
+                    <div class="zoo-top">
+                        <div class="zoo-ico"><img src="assets/logos/deepseek.png" alt="DeepSeek 标志"></div>
+                        <div>
+                            <div class="zoo-org">深度求索 DeepSeek · 中国</div>
+                            <div class="zoo-name">DeepSeek <span class="zoo-tag">开源之光</span></div>
+                        </div>
+                    </div>
+                    <p class="zoo-now">当家旗舰：<b>DeepSeek-V4 Pro</b>（2026 年 4 月开源）、<b>V4.1 Flash</b>（2026 年 9 月）、<b>DeepSeek-R2</b></p>
+                    <ul class="zoo-list">
+                        <li><b>家族成员</b>：V4 系列 + R 系列推理模型；模型权重在 Hugging Face、ModelScope 上都能下载</li>
+                        <li><b>看家本领</b>：深度推理、数学与代码、100 万 token 上下文；V4.1 Flash 低到约 $0.15 / $0.60 每百万 token</li>
+                        <li><b>人设</b>：“价格屠夫”+“开源之光”，让个人和小公司也用得起大模型</li>
+                    </ul>
+                    <div class="zoo-pick"><b>适合你</b>：预算有限、想本地部署、或者想研究模型是怎么训练出来的。</div>
+                </article>
+            </div>
+
+            <div class="zoo-sub reveal">
+                <h3>国产新势力：百花齐放的大模型军团</h3>
+                <div class="zoo-mini-grid">
+                    <div class="zoo-mini">
+                        <div class="org"><img src="assets/logos/qwen.png" alt="通义千问标志">阿里 · 通义千问</div>
+                        <div class="nm">Qwen4 Max</div>
+                        <div class="md">开源家族最全，从 <b>Qwen3.5</b> 到 Qwen 3.8、Qwen4 一路更新，大小模型任选。</div>
+                    </div>
+                    <div class="zoo-mini">
+                        <div class="org"><img src="assets/logos/kimi.png" alt="Kimi 标志">月之暗面 · Kimi</div>
+                        <div class="nm">Kimi K3</div>
+                        <div class="md">2026 年 7 月发布，<b>2.8 万亿参数</b>；超长文本阅读和深度研究是强项。</div>
+                    </div>
+                    <div class="zoo-mini">
+                        <div class="org"><img src="assets/logos/zhipu.png" alt="智谱标志">智谱 · GLM</div>
+                        <div class="nm">GLM-5.4</div>
+                        <div class="md">2026 年 12 月登场，前端开发榜与智能体榜上的国产熟面孔。</div>
+                    </div>
+                    <div class="zoo-mini">
+                        <div class="org"><img src="assets/logos/doubao.png" alt="豆包标志">字节跳动 · 豆包</div>
+                        <div class="nm">Seed2.0 Pro</div>
+                        <div class="md">多模态很强；生图 <b>Seedream 5.5</b>、视频 <b>Seedance 2.5</b> 也很能打。</div>
+                    </div>
+                    <div class="zoo-mini">
+                        <div class="org"><img src="assets/logos/minimax.png" alt="MiniMax 标志">MiniMax</div>
+                        <div class="nm">MiniMax M4</div>
+                        <div class="md">2026 年 12 月发布的开源模型，主打稀疏注意力，智能体榜国产最高。</div>
+                    </div>
+                    <div class="zoo-mini">
+                        <div class="org"><img src="assets/logos/hunyuan.png" alt="腾讯混元标志">腾讯 · 混元</div>
+                        <div class="nm">混元 Hy4</div>
+                        <div class="md">2026 年 11 月发布，视觉理解之外还能操作 Blender、CAD 等专业软件。</div>
+                    </div>
+                    <div class="zoo-mini">
+                        <div class="org"><img src="assets/logos/baidu.png" alt="百度文心标志">百度 · 文心</div>
+                        <div class="nm">文心 5.5 Flash</div>
+                        <div class="md">2026 年 11 月发布，约 2800 亿参数，主打编程、3D 建模与知识问答。</div>
+                    </div>
+                    <div class="zoo-mini">
+                        <div class="org"><img src="assets/logos/kling.png" alt="可灵标志">快手 · 可灵</div>
+                        <div class="nm">可灵 Kling 4.0</div>
+                        <div class="md">AI 视频生成榜前四；文生视频、图生视频都能玩，短视频创作者的宠儿。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="zoo-sub reveal">
+                <h3>一句话选模型：什么场景找谁？</h3>
+                <div class="zoo-match">
+                    <div><span class="q">想写代码、改 Bug</span><span class="arrow">→</span><b>Claude Opus 5.5</b>（前端开发榜第一）</div>
+                    <div><span class="q">想让 AI 看图、看视频</span><span class="arrow">→</span><b>Gemini 4</b>（多模态 + 百万上下文）</div>
+                    <div><span class="q">想要一个“什么都能干”的助手</span><span class="arrow">→</span><b>ChatGPT · GPT-6.x</b></div>
+                    <div><span class="q">想省钱、要开源、想自己部署</span><span class="arrow">→</span><b>DeepSeek V4 系列</b></div>
+                    <div><span class="q">写中文长文、做深度研究</span><span class="arrow">→</span><b>Kimi K3、Qwen4、GLM-5.4</b></div>
+                    <div><span class="q">想做 AI 图片 / 短视频</span><span class="arrow">→</span><b>GPT Image 2.5、Nano Banana 2.1、可灵 4.0</b></div>
+                </div>
+                <p class="zoo-note">
+                    以上型号与价格为 2026 年 12 月的公开信息，参考：
+                    <a href="https://www.ithome.com/0/1038/082.htm" target="_blank" rel="noopener">IT之家《AI 大模型周榜》</a>（Arena 2026 年第 49 周）、
+                    <a href="https://tech.cnr.cn/techgd/20261223/t20261223_527913513.shtml" target="_blank" rel="noopener">央广网《盘点 2026 年国产大模型十大进展》</a>、
+                    <a href="https://www.anthropic.com/" target="_blank" rel="noopener">Anthropic 官网</a> 与各厂商公开资料。
+                    大模型更新非常快，具体型号、价格与排名请以官网为准；榜单是网友匿名盲测的偏好排名，不等于绝对能力。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= AI 的边界 ======================= -->
+    <section id="boundary" style="background:rgba(255,255,255,.012);border-block:1px solid rgba(148,163,184,.08)">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">05 / KNOW THE LIMITS</span>
+                <h2 class="sec-title">AI 不是万能药：<br>它擅长什么，又在哪里翻车？</h2>
+                <p class="sec-desc">会用 AI 的人，既要看到它的能力，也要知道它的边界。保持好奇，也保持怀疑。</p>
+            </div>
+
+            <div class="vs">
+                <div class="vs-col good reveal">
+                    <div class="vs-head">
+                        <span class="ico" aria-hidden="true">✅</span>
+                        <h3>AI 擅长的</h3>
+                    </div>
+                    <ul>
+                        <li><strong>处理海量数据</strong>：快速比对、分类、发现人眼难以察觉的规律。</li>
+                        <li><strong>不知疲倦地重复</strong>：7 × 24 小时在线，同一个任务做一万遍也不走神。</li>
+                        <li><strong>模式识别</strong>：识图、听写、翻译、人脸比对等任务表现稳定。</li>
+                        <li><strong>充当“副驾驶”</strong>：起草文案、补全代码、生成配图，把人的想法快速变成草稿。</li>
+                    </ul>
+                </div>
+
+                <div class="vs-col bad reveal" style="--d:.12s">
+                    <div class="vs-head">
+                        <span class="ico" aria-hidden="true">⚠️</span>
+                        <h3>AI 不擅长 / 要小心</h3>
+                    </div>
+                    <ul>
+                        <li><strong>没有真正的理解与常识</strong>：它只是在预测“最可能的答案”，可能一本正经地胡说（AI 幻觉）。</li>
+                        <li><strong>数据决定上限</strong>：训练数据有偏见，它的输出也可能带着偏见。</li>
+                        <li><strong>吃算力、耗能源</strong>：训练大模型需要大量 GPU 与电力。</li>
+                        <li><strong>不能承担最终责任</strong>：医疗、司法、升学等重要决定，必须由人来判断并负责。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= CTA ======================= -->
+    <section class="tight">
+        <div class="wrap">
+            <div class="cta-band reveal">
+                <span class="eyebrow" style="justify-content:center">READY?</span>
+                <h2>准备好测测你的 AI 认知了吗？</h2>
+                <p>6 道题，覆盖 AI 定义、机器学习、大语言模型、主流大模型、生成式 AI 与 AI 幻觉。提交后立刻出分，还有逐题解析。</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="quiz.html">开始测验 <span class="arr">→</span></a>
+                    <a class="btn btn-ghost" href="applications.html">看看 AI 用在哪</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ======================= 页脚 ======================= -->
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <div class="footer-brand">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2v6M12 16v6M2 12h6M16 12h6M5.6 5.6l3.8 3.8M14.6 14.6l3.8 3.8M18.4 5.6l-3.8 3.8M9.4 14.6l-3.8 3.8" stroke="#041021" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="3" fill="#041021"/>
+                    </svg>
+                </span>
+                <span class="brand-text"><b>智启<span>AI</span></b><small>人工智能科普站</small></span>
+            </a>
+            <p>把人工智能讲清楚：它从哪来、怎么学会、用在哪，以及它还不擅长什么。</p>
+            <div class="footer-badges">
+                <span>纯手写 HTML5</span><span>零第三方库</span><span>品牌图标归厂商</span>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>站点导航</h4>
+            <a href="index.html">首页</a>
+            <a href="principle.html">AI 原理</a>
+            <a href="applications.html">AI 应用</a>
+            <a href="quiz.html">认知测验</a>
+            <a href="about.html">关于本站</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>互动体验</h4>
+            <a href="principle.html#neuron">🧠 神经元实验室</a>
+            <a href="principle.html#network">🕸️ 神经网络结构图</a>
+            <a href="applications.html#art">🎨 AI 生成艺术</a>
+            <a href="applications.html#video">🎬 AI 科普短片</a>
+            <a href="quiz.html">📝 AI 认知测验</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>关于本站</h4>
+            <p>《HTML5 网页设计》课程期末作业<br>主题：AI 科普专题<br>作者：陈心渝 · 移动1班 · 2535130113</p>
+        </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+        <span>© <span id="year">2026</span> 智启 AI · 人工智能科普站</span>
+        <span>科普内容仅供学习交流，不构成专业建议</span>
+    </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+</body>
+</html>

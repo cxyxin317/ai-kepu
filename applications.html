@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI 应用：医疗、教育、交通、艺术、农业、环保六大领域的 12 个真实应用；亲手用 AI 生成一张抽象艺术画，并观看 AI 科普短片。">
+    <meta name="author" content="陈心渝">
+    <!-- SEO -->
+    <meta name="keywords" content="AI应用,人工智能应用,医疗AI,自动驾驶,AI绘画,AIGC,Canvas,生成式AI,AI科普短片,智启AI">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#060a18">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="智启 AI · 人工智能科普站">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="AI 应用 · 智启 AI">
+    <meta property="og:description" content="AI 应用：医疗、教育、交通、艺术、农业、环保六大领域的 12 个真实应用；亲手用 AI 生成一张抽象艺术画，并观看 AI 科普短片。">
+    <meta property="og:image" content="assets/poster.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI 应用 · 智启 AI">
+    <meta name="twitter:description" content="AI 应用：医疗、教育、交通、艺术、农业、环保六大领域的 12 个真实应用；亲手用 AI 生成一张抽象艺术画，并观看 AI 科普短片。">
+    <meta name="twitter:image" content="assets/poster.jpg">
+    <!-- /SEO -->
+    <title>AI 应用 · 智启 AI</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/interactive.js" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "AI 应用 · 智启 AI",
+        "description": "六大领域的 12 个真实 AI 应用、AI 生成艺术画与 AI 科普短片。",
+        "inLanguage": "zh-CN",
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "智启 AI · 人工智能科普站"
+        },
+        "author": {
+            "@type": "Person",
+            "name": "陈心渝"
+        }
+    }
+    </script>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="智启 AI 首页">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2v6M12 16v6M2 12h6M16 12h6M5.6 5.6l3.8 3.8M14.6 14.6l3.8 3.8M18.4 5.6l-3.8 3.8M9.4 14.6l-3.8 3.8" stroke="#041021" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="12" cy="12" r="3" fill="#041021"/>
+                </svg>
+            </span>
+            <span class="brand-text"><b>智启<span>AI</span></b><small>人工智能科普站</small></span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="siteNav">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" id="siteNav" aria-label="主导航">
+            <a href="index.html">首页</a>
+            <a href="principle.html">AI 原理</a>
+            <a href="applications.html" class="active" aria-current="page">AI 应用</a>
+            <a href="quiz.html">认知测验</a>
+            <a href="about.html">关于本站</a>
+        </nav>
+
+        <a class="btn btn-ghost btn-sm header-cta" href="quiz.html">开始测验</a>
+    </div>
+</header>
+
+<main>
+
+    <!-- ======================= 页首 ======================= -->
+    <section class="page-hero">
+        <div class="wrap">
+            <div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><span>AI 应用</span></div>
+            <span class="eyebrow">APPLICATIONS · 无处不在</span>
+            <h1>AI 不在实验室里，<br>它就在你<span class="grad-text">今天</span>的生活里</h1>
+            <p class="lead">
+                从早上解锁手机到晚上刷到的推荐，AI 已经渗透进医疗、教育、交通、艺术、农业、环保……
+                先按领域筛一筛，看看 12 个真实的应用；再往下拉，你可以亲手“生成”一张 AI 艺术画。
+            </p>
+        </div>
+    </section>
+
+    <!-- ======================= 应用卡片（分类筛选） ======================= -->
+    <section id="apps">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">01 / BY FIELD</span>
+                <h2 class="sec-title">六大领域 · 12 个真实应用</h2>
+                <p class="sec-desc">点击下面的分类按钮，筛选你感兴趣的领域。（这一排按钮就是本页的 DOM 交互之一）</p>
+            </div>
+
+            <div class="filters reveal" role="group" aria-label="应用分类筛选">
+                <button class="filter-btn active" type="button" data-filter="all">全部 <span class="filter-count">12</span></button>
+                <button class="filter-btn" type="button" data-filter="medical">🏥 医疗健康</button>
+                <button class="filter-btn" type="button" data-filter="edu">🎓 教育教学</button>
+                <button class="filter-btn" type="button" data-filter="traffic">🚗 交通出行</button>
+                <button class="filter-btn" type="button" data-filter="art">🎨 艺术创作</button>
+                <button class="filter-btn" type="button" data-filter="agri">🌾 农业</button>
+                <button class="filter-btn" type="button" data-filter="env">🌍 环境与气候</button>
+                <span class="filter-count" id="filterCount" aria-live="polite">当前显示 12 / 12 个应用</span>
+            </div>
+
+            <div class="app-grid">
+                <article class="app-card reveal" data-cat="medical">
+                    <div class="app-top">
+                        <span class="app-ico" aria-hidden="true">🩻</span>
+                        <span class="tag">医疗健康</span>
+                    </div>
+                    <h3>医学影像辅助诊断</h3>
+                    <p>AI 阅读 CT、X 光、眼底照片，帮医生圈出可疑病灶。它不替代医生，而是像一位不知疲倦的“第一读者”，帮助提高筛查效率、减少漏诊。</p>
+                    <span class="app-tech">卷积神经网络 · 图像分割</span>
+                </article>
+
+                <article class="app-card reveal" style="--d:.06s" data-cat="medical">
+                    <div class="app-top">
+                        <span class="app-ico" aria-hidden="true">🧬</span>
+                        <span class="tag">医疗健康</span>
+                    </div>
+                    <h3>蛋白质结构预测</h3>
+                    <p>AlphaFold 等模型能高精度预测蛋白质的三维结构，把过去需要数年实验的工作缩短到几分钟，为新药研发与疾病研究提速。</p>
+                    <span class="app-tech">深度学习 · 2024 诺贝尔化学奖</span>
+                </article>
+
+                <article class="app-card reveal" style="--d:.12s" data-cat="edu">
+                    <div class="app-top">
+                        <span class="app-ico" aria-hidden="true">📖</span>
+                        <span class="tag">教育教学</span>
+                    </div>
+                    <h3>个性化学习助手</h3>
+                    <p>根据每个学生的答题情况推荐练习、讲解错题，让“因材施教”不再只属于一对一课堂。</p>
+                    <span class="app-tech">知识追踪 · 推荐系统</span>
+                </article>
+
+                <article class="app-card reveal" style="--d:.18s" data-cat="edu">
+                    <div class="app-top">
+                        <span class="app-ico" aria-hidden="true">✍️</span>
+                        <span class="tag">教育教学</span>
+                    </div>
+                    <h3>智能批改与答疑</h3>
+                    <p>作文批改、口语陪练、随时随地的“AI 答疑老师”——注意，它给出的答案仍然需要老师与学生一起核实。</p>
+                    <span class="app-tech">大语言模型 · 语音识别</span>
+                </article>
+
+                <article class="app-card reveal" data-cat="traffic">
+                    <div class="app-top">
+                        <span class="app-ico" aria-hidden="true">🚗</span>
+                        <span class="tag">交通出行</span>
+                    </div>
+                    <h3>自动驾驶</h3>
+                    <p>摄像头、雷达与激光雷达感知周围环境，算法完成识别、预测与路径规划，让汽车能“看得见、想得清、刹得住”。</p>
+                    <span class="app-tech">多传感器融合 · 强化学习</span>
+                </article>
+
+                <article class="app-card reveal" style="--d:.06s" data-cat="traffic">
+                    <div class="app-top">
+                        <span class="app-ico" aria-hidden="true">🚦</span>
+                        <span class="tag">交通出行</span>
+                    </div>
+                    <h3>智能交通信号调度</h3>
+                    <p>实时分析路口车流量，动态调整红绿灯配时，缓解拥堵、减少怠速排放。</p>
+                    <span class="app-tech">时序预测 · 运筹优化</span>
+                </article>
+
+                <article class="app-card reveal" style="--d:.12s" data-cat="art">
+                    <div class="app-top">
+                        <span class="app-ico" aria-hidden="true">🎨</span>
+                        <span class="tag">艺术创作</span>
+                    </div>
+                    <h3>AI 绘画与设计</h3>
+                    <p>输入一句描述，几十秒生成海报、插画、产品概念图。创作者用它快速出草稿、找灵感，也可以用它完成“一个人做不完”的画面。</p>
+                    <span class="app-tech">扩散模型 · 文生图</span>
+                </article>
+
+                <article class="app-card reveal" style="--d:.18s" data-cat="art">
+                    <div class="app-top">
+                        <span class="app-ico" aria-hidden="true">🎵</span>
+                        <span class="tag">艺术创作</span>
+                    </div>
+                    <h3>AI 音乐与配音</h3>
+                    <p>根据文字生成配乐、给短视频自动配音、帮音乐人编曲。技术在变，但“版权”和“署名”的问题也必须跟着认真讨论。</p>
+                    <span class="app-tech">音频生成模型 · 语音合成</span>
+                </article>
+
+                <article class="app-card reveal" data-cat="agri">
+                    <div class="app-top">
+                        <span class="app-ico" aria-hidden="true">🌾</span>
+                        <span class="tag">农业</span>
+                    </div>
+                    <h3>病虫害识别</h3>
+                    <p>农户拍一张叶子照片，AI 就能判断可能是什么虫、什么病，并给出用药建议，让经验不足的小农户也能少走弯路。</p>
+                    <span class="app-tech">图像分类 · 目标检测</span>
+                </article>
+
+                <article class="app-card reveal" style="--d:.06s" data-cat="agri">
+                    <div class="app-top">
+                        <span class="app-ico" aria-hidden="true">🛰️</span>
+                        <span class="tag">农业</span>
+                    </div>
+                    <h3>无人机精准施肥</h3>
+                    <p>结合卫星与无人机航拍，识别田块里长势弱的区域，按需施肥、精准灌溉，省水省肥又增产。</p>
+                    <span class="app-tech">遥感图像 · 智能决策</span>
+                </article>
+
+                <article class="app-card reveal" style="--d:.12s" data-cat="env">
+                    <div class="app-top">
+                        <span class="app-ico" aria-hidden="true">⛈️</span>
+                        <span class="tag">环境与气候</span>
+                    </div>
+                    <h3>极端天气预测</h3>
+                    <p>用机器学习加速传统数值天气预报，更快、更准地预测暴雨、台风等极端天气，为防灾减灾争取宝贵时间。</p>
+                    <span class="app-tech">物理+数据融合 · 大模型预报</span>
+                </article>
+
+                <article class="app-card reveal" style="--d:.18s" data-cat="env">
+                    <div class="app-top">
+                        <span class="app-ico" aria-hidden="true">🐼</span>
+                        <span class="tag">环境与气候</span>
+                    </div>
+                    <h3>野生动物保护监测</h3>
+                    <p>红外相机拍到的海量照片由 AI 自动识别物种，巡护员不必再一张一张地翻，能更快发现盗猎与栖息地变化。</p>
+                    <span class="app-tech">图像识别 · 边缘计算</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= AI 生成艺术 ======================= -->
+    <section id="art" style="background:rgba(255,255,255,.012);border-block:1px solid rgba(148,163,184,.08)">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">02 / GENERATIVE ART LAB</span>
+                <h2 class="sec-title">亲手生成一张“AI 艺术画”</h2>
+                <p class="sec-desc">选一句提示词，AI 就会为你画一张抽象画——这里的 AI 是本页手写的 Canvas 算法：用随机数与数学函数拼出不同风格的图案。换一句提示词，画面完全不同。</p>
+            </div>
+
+            <div class="art-lab reveal">
+                <div class="art-panel">
+                    <div class="prompt-list" role="group" aria-label="选择提示词">
+                        <button class="prompt-btn active" type="button" data-art="star">🌌 星云漩涡</button>
+                        <button class="prompt-btn" type="button" data-art="aurora">🌠 极光夜空</button>
+                        <button class="prompt-btn" type="button" data-art="sunset">🌅 落日海湾</button>
+                        <button class="prompt-btn" type="button" data-art="ocean">🌊 深海气泡</button>
+                    </div>
+                    <div class="art-actions">
+                        <button class="btn btn-primary btn-sm" id="artRegen" type="button">✨ 重新生成</button>
+                        <button class="btn btn-ghost btn-sm" id="artMore" type="button">🎲 随机换一种风格</button>
+                    </div>
+                    <p class="art-meta" id="artMeta">当前提示词：星云漩涡 · 种子 #0000</p>
+                    <div class="hint">
+                        相同提示词每次都会生成不同的画：原因是代码里用了随机种子。点“重新生成”会换一个种子，点“随机换一种风格”会随机选另一句提示词。
+                    </div>
+                </div>
+
+                <div class="art-frame">
+                    <canvas id="artCanvas" width="720" height="720" role="img" aria-label="AI 生成的抽象艺术画"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= 科普短片 ======================= -->
+    <section id="video">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">03 / AI SHORT FILM</span>
+                <h2 class="sec-title">30 秒看懂：AI 是怎么学会的？</h2>
+                <p class="sec-desc">本片为本作业原创制作：画面由脚本逐帧生成，并配以《Faded Light》（Pylot）作背景音乐；旁白文字可由浏览器语音合成实时朗读（点击右侧按钮即可收听）。</p>
+            </div>
+
+            <div class="video-wrap reveal">
+                <video id="aiVideo" controls preload="metadata" poster="assets/poster.jpg" playsinline>
+                    <source src="assets/ai-intro.mp4" type="video/mp4">
+                    抱歉，你的浏览器不支持 HTML5 视频。你可以直接阅读本页文字内容了解 AI 原理。
+                </video>
+                <div class="video-caption">
+                    <div>
+                        <h3>AI 学习的三步：数据 → 规律 → 预测</h3>
+                        <p>短片用动态图形依次展示：三要素、神经元加权、神经网络、下一个词预测。时长 30 秒，配文字幕与背景音乐《Faded Light》— Pylot（专辑《Solai》）。</p>
+                    </div>
+                    <button class="btn btn-ghost btn-sm speak-btn" id="speakBtn" type="button">🔊 朗读旁白</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= 一天中的 AI ======================= -->
+    <section id="day" style="background:rgba(255,255,255,.012);border-block:1px solid rgba(148,163,184,.08)">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">04 / A DAY WITH AI</span>
+                <h2 class="sec-title">普通人的一天，被 AI 悄悄“接管”了多少次？</h2>
+                <p class="sec-desc">下面是一份时间表。你在这一天里用到了哪些 AI？</p>
+            </div>
+
+            <div class="day-strip">
+                <div class="day-item reveal">
+                    <div class="day-time">07:00</div>
+                    <h3>智能闹钟</h3>
+                    <p>根据你的睡眠周期，在浅睡阶段轻轻唤醒你。</p>
+                </div>
+                <div class="day-item reveal" style="--d:.05s">
+                    <div class="day-time">07:40</div>
+                    <h3>语音输入</h3>
+                    <p>对着手机说一句“今天要带伞吗”，语音识别把声音转成文字。</p>
+                </div>
+                <div class="day-item reveal" style="--d:.1s">
+                    <div class="day-time">08:10</div>
+                    <h3>地图导航</h3>
+                    <p>实时路况预测，帮你绕开拥堵路段，预估到达时间。</p>
+                </div>
+                <div class="day-item reveal" style="--d:.15s">
+                    <div class="day-time">12:20</div>
+                    <h3>内容推荐</h3>
+                    <p>你爱看的视频、爱读的文章，是推荐算法从海量内容里“猜”出来的。</p>
+                </div>
+                <div class="day-item reveal" style="--d:.2s">
+                    <div class="day-time">15:00</div>
+                    <h3>拍照与翻译</h3>
+                    <p>手机相册自动识别人物与场景；拍下英文菜单，翻译立刻出现。</p>
+                </div>
+                <div class="day-item reveal" style="--d:.25s">
+                    <div class="day-time">19:30</div>
+                    <h3>学习助手</h3>
+                    <p>对着题目拍照就有解析；写文章时，AI 帮你列提纲、改病句。</p>
+                </div>
+                <div class="day-item reveal" style="--d:.3s">
+                    <div class="day-time">22:00</div>
+                    <h3>音乐与睡前故事</h3>
+                    <p>根据你的口味推荐歌单，甚至用你的声音为你读一段故事。</p>
+                </div>
+            </div>
+
+            <div class="gen-card weak reveal" style="margin-top:36px">
+                <div class="gc-top"><h3>想一想</h3><span class="tag amber">QUESTION</span></div>
+                <p>方便的背后，也有值得思考的问题：我的数据被谁看到了？推荐算法会不会让我只看到“我本来就想看”的内容？如果 AI 推荐错了，应该由谁负责？——这些问题没有标准答案，但值得每个使用者想一想。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= CTA ======================= -->
+    <section class="tight">
+        <div class="wrap">
+            <div class="cta-band reveal">
+                <span class="eyebrow" style="justify-content:center">QUIZ</span>
+                <h2>看了这么多，来 5 道题检验一下？</h2>
+                <p>题目不多，都是刚刚这些内容。提交后会出分、给解析，还能只重做错题。</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="quiz.html">进入认知测验 <span class="arr">→</span></a>
+                    <a class="btn btn-ghost" href="about.html">看看本站怎么做出来的</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <div class="footer-brand">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2v6M12 16v6M2 12h6M16 12h6M5.6 5.6l3.8 3.8M14.6 14.6l3.8 3.8M18.4 5.6l-3.8 3.8M9.4 14.6l-3.8 3.8" stroke="#041021" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="3" fill="#041021"/>
+                    </svg>
+                </span>
+                <span class="brand-text"><b>智启<span>AI</span></b><small>人工智能科普站</small></span>
+            </a>
+            <p>把人工智能讲清楚：它从哪来、怎么学会、用在哪，以及它还不擅长什么。</p>
+            <div class="footer-badges">
+                <span>纯手写 HTML5</span><span>零第三方库</span><span>原创素材</span>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>站点导航</h4>
+            <a href="index.html">首页</a>
+            <a href="principle.html">AI 原理</a>
+            <a href="applications.html">AI 应用</a>
+            <a href="quiz.html">认知测验</a>
+            <a href="about.html">关于本站</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>本页内容</h4>
+            <a href="#apps">六大领域 · 12 个应用</a>
+            <a href="#art">🎨 AI 生成艺术</a>
+            <a href="#video">🎬 AI 科普短片</a>
+            <a href="#day">一天中的 AI</a>
+            <a href="quiz.html">📝 认知测验</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>关于本站</h4>
+            <p>《HTML5 网页设计》课程期末作业<br>主题：AI 科普专题<br>作者：陈心渝 · 移动1班 · 2535130113</p>
+        </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+        <span>© <span id="year">2026</span> 智启 AI · 人工智能科普站</span>
+        <span>科普内容仅供学习交流，不构成专业建议</span>
+    </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+</body>
+</html>

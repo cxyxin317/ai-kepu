@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI 认知测验：6 道单选题，提交后立刻出分与逐题解析。含昵称、邮箱表单验证与纯前端成绩单。">
+    <meta name="author" content="陈心渝">
+    <!-- SEO -->
+    <meta name="keywords" content="AI测验,AI知识测试,人工智能选择题,AI认知,机器学习测验,大语言模型,在线答题,智启AI">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#060a18">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="智启 AI · 人工智能科普站">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="AI 认知测验 · 智启 AI">
+    <meta property="og:description" content="AI 认知测验：6 道单选题，提交后立刻出分与逐题解析。含昵称、邮箱表单验证与纯前端成绩单。">
+    <meta property="og:image" content="assets/poster.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI 认知测验 · 智启 AI">
+    <meta name="twitter:description" content="AI 认知测验：6 道单选题，提交后立刻出分与逐题解析。含昵称、邮箱表单验证与纯前端成绩单。">
+    <meta name="twitter:image" content="assets/poster.jpg">
+    <!-- /SEO -->
+    <title>AI 认知测验 · 智启 AI</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/quiz.js" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "AI 认知测验 · 智启 AI",
+        "description": "6 道单选题，提交后立刻出分与逐题解析，纯前端成绩单。",
+        "inLanguage": "zh-CN",
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "智启 AI · 人工智能科普站"
+        },
+        "author": {
+            "@type": "Person",
+            "name": "陈心渝"
+        }
+    }
+    </script>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="智启 AI 首页">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2v6M12 16v6M2 12h6M16 12h6M5.6 5.6l3.8 3.8M14.6 14.6l3.8 3.8M18.4 5.6l-3.8 3.8M9.4 14.6l-3.8 3.8" stroke="#041021" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="12" cy="12" r="3" fill="#041021"/>
+                </svg>
+            </span>
+            <span class="brand-text"><b>智启<span>AI</span></b><small>人工智能科普站</small></span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="siteNav">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" id="siteNav" aria-label="主导航">
+            <a href="index.html">首页</a>
+            <a href="principle.html">AI 原理</a>
+            <a href="applications.html">AI 应用</a>
+            <a href="quiz.html" class="active" aria-current="page">认知测验</a>
+            <a href="about.html">关于本站</a>
+        </nav>
+
+        <a class="btn btn-primary btn-sm header-cta" href="#quizForm">开始答题</a>
+    </div>
+</header>
+
+<main>
+
+    <!-- ======================= 页首 ======================= -->
+    <section class="page-hero">
+        <div class="wrap">
+            <div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><span>认知测验</span></div>
+                    <span class="eyebrow">QUIZ · 6 道单选</span>
+            <h1>测一测：<br>你的 <span class="grad-text">AI 认知</span> 到哪一级？</h1>
+            <p class="lead">
+                    6 道单选题，覆盖 AI 的定义、机器学习、大语言模型、主流大模型、生成式 AI 和 AI 幻觉。
+                填好昵称和邮箱、选完所有题目，就能拿到一张会“转圈”的成绩单，还有逐题解析。
+            </p>
+            <div class="hero-meta">
+                <span><i></i>约 2 分钟</span>
+                <span><i></i>提交即出分</span>
+                <span><i></i>纯前端 · 不上传任何数据</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= 答题区 ======================= -->
+    <section id="quiz">
+        <div class="wrap">
+            <div class="quiz-shell">
+
+                <form class="quiz-form" id="quizForm" novalidate>
+
+                    <!-- 第 1 块：基本信息 -->
+                    <div class="quiz-block">
+                        <h3><span class="num">01</span>先给自己起个昵称</h3>
+                        <p class="sub">昵称和邮箱只用于在成绩单上显示，不会上传到任何服务器，也不会收到任何邮件。</p>
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="nick">昵称 <span class="req">*</span></label>
+                                <input type="text" id="nick" name="nick" placeholder="2–12 个字符，如：AI 小达人" maxlength="12" autocomplete="nickname" aria-describedby="err-nick">
+                                <p class="err-msg" id="err-nick" role="alert"></p>
+                            </div>
+                            <div class="field">
+                                <label for="email">邮箱 <span class="req">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email" aria-describedby="err-email">
+                                <p class="err-msg" id="err-email" role="alert"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 第 2 块：6 道题（题目由 quiz.js 动态生成） -->
+                    <div class="quiz-block">
+                        <h3><span class="num">02</span>6 道单选题</h3>
+                        <p class="sub">每题只有一个正确答案，选完可以修改。答完 6 题后点页面底部的「提交并查看成绩」。</p>
+                        <div id="questionList"></div>
+                    </div>
+
+                    <!-- 表单整体错误提示 -->
+                    <p class="form-msg" id="formMsg" role="alert"></p>
+
+                    <!-- 作答进度 + 操作按钮 -->
+                    <div class="quiz-status">
+                        <div class="quiz-progress">已作答 <b id="answeredCount">0</b> / 6 题</div>
+                        <div class="quiz-actions">
+                            <button class="btn btn-ghost btn-sm" type="reset" id="resetBtn">清空重填</button>
+                            <button class="btn btn-primary" type="submit" id="submitBtn">提交并查看成绩 <span class="arr">→</span></button>
+                        </div>
+                    </div>
+
+                </form>
+
+                <!-- 成绩单 -->
+                <section class="result" id="result" aria-live="polite" aria-label="测验成绩单">
+                    <div class="result-top">
+                        <div class="score-ring" id="scoreRing" style="--p:0" role="img" aria-label="得分圆环">
+                            <div class="score-ring-inner">
+                                <b id="scoreNum">0</b>
+                                <span>分 / 6 题</span>
+                            </div>
+                        </div>
+                        <div class="result-info">
+                            <span class="eyebrow">YOUR RESULT</span>
+                            <h3 id="resultTitle">成绩单</h3>
+                            <p id="resultDesc"></p>
+                        </div>
+                    </div>
+
+                    <div class="review" id="review"></div>
+
+                    <div class="result-actions">
+                        <button class="btn btn-primary" type="button" id="retryBtn">↺ 再测一次</button>
+                        <a class="btn btn-ghost" href="principle.html">回「AI 原理」复习</a>
+                        <a class="btn btn-ghost" href="applications.html">去「AI 应用」逛逛</a>
+                    </div>
+                </section>
+
+                <div class="gen-card weak" style="margin-top:32px">
+                    <div class="gc-top"><h3>答题前的小提示</h3><span class="tag">TIPS</span></div>
+                    <p>所有题目都能在 <a href="principle.html">AI 原理</a> 和 <a href="applications.html">AI 应用</a> 两页里找到答案。就算答错也没关系——成绩单会逐题告诉你：你选了哪个、正确答案是哪个、为什么。</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <div class="footer-brand">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2v6M12 16v6M2 12h6M16 12h6M5.6 5.6l3.8 3.8M14.6 14.6l3.8 3.8M18.4 5.6l-3.8 3.8M9.4 14.6l-3.8 3.8" stroke="#041021" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="3" fill="#041021"/>
+                    </svg>
+                </span>
+                <span class="brand-text"><b>智启<span>AI</span></b><small>人工智能科普站</small></span>
+            </a>
+            <p>把人工智能讲清楚：它从哪来、怎么学会、用在哪，以及它还不擅长什么。</p>
+            <div class="footer-badges">
+                <span>纯手写 HTML5</span><span>零第三方库</span><span>原创素材</span>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>站点导航</h4>
+            <a href="index.html">首页</a>
+            <a href="principle.html">AI 原理</a>
+            <a href="applications.html">AI 应用</a>
+            <a href="quiz.html">认知测验</a>
+            <a href="about.html">关于本站</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>互动体验</h4>
+            <a href="principle.html#neuron">🧠 神经元实验室</a>
+            <a href="principle.html#network">🕸️ 神经网络结构图</a>
+            <a href="applications.html#art">🎨 AI 生成艺术</a>
+            <a href="applications.html#video">🎬 AI 科普短片</a>
+            <a href="quiz.html">📝 AI 认知测验</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>关于本站</h4>
+            <p>《HTML5 网页设计》课程期末作业<br>主题：AI 科普专题<br>作者：陈心渝 · 移动1班 · 2535130113</p>
+        </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+        <span>© <span id="year">2026</span> 智启 AI · 人工智能科普站</span>
+        <span>科普内容仅供学习交流，不构成专业建议</span>
+    </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+</body>
+</html>

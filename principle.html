@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI 原理：从数据、算法、算力三要素，到神经元的加权求和，再到神经网络与下一个词的预测，亲手拆开 AI 的黑箱。">
+    <meta name="author" content="陈心渝">
+    <!-- SEO -->
+    <meta name="keywords" content="AI原理,人工智能原理,神经网络,神经元,机器学习,深度学习,大语言模型,下一个词预测,加权求和,激活函数,AI科普">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#060a18">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="智启 AI · 人工智能科普站">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="AI 原理 · 智启 AI">
+    <meta property="og:description" content="AI 原理：从数据、算法、算力三要素，到神经元的加权求和，再到神经网络与下一个词的预测，亲手拆开 AI 的黑箱。">
+    <meta property="og:image" content="assets/poster.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI 原理 · 智启 AI">
+    <meta name="twitter:description" content="AI 原理：从数据、算法、算力三要素，到神经元的加权求和，再到神经网络与下一个词的预测，亲手拆开 AI 的黑箱。">
+    <meta name="twitter:image" content="assets/poster.jpg">
+    <!-- /SEO -->
+    <title>AI 原理 · 智启 AI</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/interactive.js" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "AI 原理 · 智启 AI",
+        "description": "从数据、算法、算力三要素，到神经元的加权求和，再到神经网络与下一个词的预测。",
+        "inLanguage": "zh-CN",
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "智启 AI · 人工智能科普站"
+        },
+        "author": {
+            "@type": "Person",
+            "name": "陈心渝"
+        }
+    }
+    </script>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="智启 AI 首页">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2v6M12 16v6M2 12h6M16 12h6M5.6 5.6l3.8 3.8M14.6 14.6l3.8 3.8M18.4 5.6l-3.8 3.8M9.4 14.6l-3.8 3.8" stroke="#041021" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="12" cy="12" r="3" fill="#041021"/>
+                </svg>
+            </span>
+            <span class="brand-text"><b>智启<span>AI</span></b><small>人工智能科普站</small></span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="siteNav">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" id="siteNav" aria-label="主导航">
+            <a href="index.html">首页</a>
+            <a href="principle.html" class="active" aria-current="page">AI 原理</a>
+            <a href="applications.html">AI 应用</a>
+            <a href="quiz.html">认知测验</a>
+            <a href="about.html">关于本站</a>
+        </nav>
+
+        <a class="btn btn-ghost btn-sm header-cta" href="quiz.html">开始测验</a>
+    </div>
+</header>
+
+<main>
+
+    <!-- ======================= 页首 ======================= -->
+    <section class="page-hero">
+        <div class="wrap">
+            <div class="crumb"><a href="index.html">首页</a><span class="sep">/</span><span>AI 原理</span></div>
+            <span class="eyebrow">PRINCIPLE · 拆开黑箱</span>
+            <h1>AI 到底是怎么<br><span class="grad-text">“学会”</span>的？</h1>
+            <p class="lead">
+                很多人以为 AI 是程序员把成千上万条规则写进去的。其实恰恰相反——
+                我们只告诉机器“怎么学”，剩下的事情，交给<strong>数据</strong>和<strong>数学</strong>。
+                这一页，我们从一颗小小的“神经元”开始，一直走到大语言模型。
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#neuron">直接去玩神经元实验室 <span class="arr">↓</span></a>
+                <a class="btn btn-ghost" href="#network">看神经网络结构</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= 三要素 ======================= -->
+    <section id="factors">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">01 / THREE PILLARS</span>
+                <h2 class="sec-title">AI 的三要素：数据、算法、算力</h2>
+                <p class="sec-desc">这三样东西缺一不可。数据是教材，算法是学习方法，算力是自习室的电费。</p>
+            </div>
+
+            <div class="steps">
+                <div class="step reveal">
+                    <div class="num">01</div>
+                    <div class="ico" aria-hidden="true">📚</div>
+                    <h3>数据 · Data</h3>
+                    <p>给模型看的大量样本。比如让它认猫，就要看成千上万张标注了“猫”的图片。数据越多、越多样、越干净，模型往往学得越好；反过来，数据有偏见，模型也会有偏见。</p>
+                </div>
+                <div class="step reveal" style="--d:.1s">
+                    <div class="num">02</div>
+                    <div class="ico" aria-hidden="true">🧮</div>
+                    <h3>算法 · Algorithm</h3>
+                    <p>一套从数据里找规律的数学方法。它定义“模型长什么样”“错了怎么改”。深度学习用反向传播和梯度下降，一点一点调整网络里的权重，让预测越来越准。</p>
+                </div>
+                <div class="step reveal" style="--d:.2s">
+                    <div class="num">03</div>
+                    <div class="ico" aria-hidden="true">⚡</div>
+                    <h3>算力 · Compute</h3>
+                    <p>成千上万块 GPU 并行计算，让上亿次参数调整成为可能。大模型的“大”，很大一部分就是参数量与训练算力的大。</p>
+                </div>
+            </div>
+
+            <div class="def-grid" style="margin-top:52px">
+                <div class="reveal">
+                    <p class="def-lead">
+                        传统程序是<strong>把规则写死</strong>：如果既长耳朵又有胡须、体型又小，那就是猫。<br>
+                        机器学习是<strong>让机器自己找规则</strong>：先“猜”一个答案，再看标准答案差多少，
+                        然后沿着让误差变小的方向调整参数。重复几百万次，猜得越来越准。
+                    </p>
+                </div>
+                <div class="reveal" style="--d:.12s">
+                    <div class="gen-card weak">
+                        <div class="gc-top"><h3>一句话记住</h3><span class="tag">KEY IDEA</span></div>
+                        <p>机器学习 = 用数据“喂”出一个函数：给它输入 <code>x</code>，它输出预测 <code>ŷ</code>；训练就是在调整函数里的参数，让 <code>ŷ</code> 尽量接近真实答案 <code>y</code>。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= 神经元实验室 ======================= -->
+    <section id="neuron" style="background:rgba(255,255,255,.012);border-block:1px solid rgba(148,163,184,.08)">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">02 / NEURON LAB</span>
+                <h2 class="sec-title">动手试试：一颗“人工神经元”怎么判断是猫还是狗？</h2>
+                <p class="sec-desc">模型只看到三个特征：耳朵尖不尖、胡须长不长、体型大不大。拖动滑块改变特征值，看看它给出的“猫概率”怎么变化。</p>
+            </div>
+
+            <div class="lab reveal">
+                <div class="lab-head">
+                    <h3><i class="led"></i>神经元实验室 · 感知机模型</h3>
+                    <span>z = w₁·x₁ + w₂·x₂ + w₃·x₃ + b　→　P(猫) = 1 / (1 + e⁻ᶻ)</span>
+                </div>
+
+                <div class="lab-body">
+                    <div class="lab-controls">
+                        <div class="slider-row">
+                            <label for="ear"><span>🐱 耳朵尖度 <small>x₁</small></span><output id="earOut" for="ear">8</output></label>
+                            <input type="range" id="ear" min="0" max="10" step="1" value="8">
+                        </div>
+                        <div class="slider-row">
+                            <label for="whisker"><span>〰️ 胡须长度 <small>x₂</small></span><output id="whiskerOut" for="whisker">7</output></label>
+                            <input type="range" id="whisker" min="0" max="10" step="1" value="7">
+                        </div>
+                        <div class="slider-row">
+                            <label for="body"><span>🐾 体型大小 <small>x₃</small></span><output id="bodyOut" for="body">4</output></label>
+                            <input type="range" id="body" min="0" max="10" step="1" value="4">
+                        </div>
+
+                        <div class="hint">
+                            <strong>三个权重：</strong>耳朵 0.45、胡须 0.55、体型 0.30，阈值 b = −6.0。<br>
+                            权重越大，这个特征对“是猫”的影响越大；体型那一项权重较小，说明它不太能区分猫和狗。
+                        </div>
+                        <div style="margin-top:18px">
+                            <button class="btn btn-ghost btn-sm" id="resetLab" type="button">↺ 恢复默认值</button>
+                        </div>
+                    </div>
+
+                    <div class="lab-result">
+                        <div class="verdict">模型判断：<b id="verdict" class="cat">猫</b></div>
+                        <div class="prob">P(猫) = <b id="probNum">99</b><i>%</i></div>
+                        <div class="meter" aria-hidden="true"><div class="meter-fill" id="meterFill"></div></div>
+                        <div class="meter-scale"><span>0% 肯定是狗</span><span>50% 分界</span><span>100% 肯定是猫</span></div>
+                        <pre class="formula" id="formula">z = 0.45×8 + 0.55×7 + 0.30×4 − 6.00 = 2.65
+P(猫) = 1 / (1 + e^−2.65) = 93.4%</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vs" style="margin-top:36px">
+                <div class="vs-col good reveal">
+                    <div class="vs-head"><span class="ico" aria-hidden="true">🧠</span><h3>生物神经元</h3></div>
+                    <ul>
+                        <li>树突接收来自其他神经元的信号</li>
+                        <li>信号在细胞体内累加，超过阈值就“放电”</li>
+                        <li>通过突触把信号传给下一个神经元</li>
+                        <li>突触的连接强弱会随学习而改变</li>
+                    </ul>
+                </div>
+                <div class="vs-col bad reveal" style="--d:.1s">
+                    <div class="vs-head"><span class="ico" aria-hidden="true">⚙️</span><h3>人工神经元</h3></div>
+                    <ul>
+                        <li>输入 x 模拟树突收到的信号</li>
+                        <li>加权求和 z = Σ wᵢxᵢ + b，b 相当于阈值</li>
+                        <li>经过激活函数（如 Sigmoid）输出结果</li>
+                        <li>训练就是不断调整权重 w 与偏置 b</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= 神经网络 ======================= -->
+    <section id="network">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">03 / NEURAL NETWORK</span>
+                <h2 class="sec-title">一颗神经元不够用？那就堆成一张网</h2>
+                <p class="sec-desc">输入层接收特征，隐藏层逐层提取更抽象的特征，输出层给出结论。层数越多、结构越深，就是“深度学习”。</p>
+            </div>
+
+            <div class="net-wrap reveal">
+                <svg id="netSvg" viewBox="0 0 760 340" role="img" aria-label="三层神经网络结构示意图：输入层 3 个节点（耳朵、胡须、体型），隐藏层 4 个节点，输出层 2 个节点（猫、狗）"></svg>
+            </div>
+
+            <div class="steps" style="margin-top:44px">
+                <div class="step reveal">
+                    <div class="num">01</div>
+                    <div class="ico" aria-hidden="true">🌬️</div>
+                    <h3>前向传播</h3>
+                    <p>数据从输入层进入，逐层计算加权和与激活值，一直传到输出层，得到“是猫的概率”。</p>
+                </div>
+                <div class="step reveal" style="--d:.1s">
+                    <div class="num">02</div>
+                    <div class="ico" aria-hidden="true">📉</div>
+                    <h3>计算误差</h3>
+                    <p>拿预测值和真实标签比较，用损失函数量化“猜得有多离谱”。</p>
+                </div>
+                <div class="step reveal" style="--d:.2s">
+                    <div class="num">03</div>
+                    <div class="ico" aria-hidden="true">🔁</div>
+                    <h3>反向传播</h3>
+                    <p>从输出层往回，用链式法则算出每个权重该往哪边调、调多少，然后更新参数。如此循环成千上万轮。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= 大语言模型 ======================= -->
+    <section id="llm" style="background:rgba(255,255,255,.012);border-block:1px solid rgba(148,163,184,.08)">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">04 / NEXT-TOKEN PREDICTION</span>
+                <h2 class="sec-title">大语言模型为什么能“接话”？</h2>
+                <p class="sec-desc">它并不是在脑子里查百科全书，而是在做一件非常简单、重复了亿万次的事：<strong>根据前面的文字，预测下一个最可能出现的词。</strong></p>
+            </div>
+
+            <div class="lab reveal">
+                <div class="lab-head">
+                    <h3><i class="led" style="background:#f472b6"></i>下一个词预测器 · 原理示意</h3>
+                    <span>给出前文：“今天，人工智能正在改变我们的 ____”</span>
+                </div>
+                <div class="lab-body" style="grid-template-columns:1fr">
+                    <div class="token-lab">
+                        <div class="quote">
+                            “今天，人工智能正在改变我们的<span class="blank">＿＿</span>。”
+                            <div class="quote-note">模型对“下一个词”的候选概率分布（示意数据）</div>
+                        </div>
+                        <div class="tokens">
+                            <div class="token-row">
+                                <span class="tk">生活</span>
+                                <div class="bar"><i style="--w:82%"></i></div>
+                                <b>82%</b>
+                            </div>
+                            <div class="token-row">
+                                <span class="tk">世界</span>
+                                <div class="bar"><i style="--w:9%"></i></div>
+                                <b>9%</b>
+                            </div>
+                            <div class="token-row">
+                                <span class="tk">工作</span>
+                                <div class="bar"><i style="--w:4.5%"></i></div>
+                                <b>4.5%</b>
+                            </div>
+                            <div class="token-row">
+                                <span class="tk">未来</span>
+                                <div class="bar"><i style="--w:2.5%"></i></div>
+                                <b>2.5%</b>
+                            </div>
+                            <div class="token-row">
+                                <span class="tk">学习</span>
+                                <div class="bar"><i style="--w:2%"></i></div>
+                                <b>2%</b>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="def-grid" style="margin-top:44px">
+                <div class="reveal">
+                    <p class="def-lead">
+                        模型先按概率选出一个词（比如“生活”），再把它接到句子后面，继续预测下一个词。
+                        这样<strong>一个词一个词地生成</strong>，最后就写成了完整的回答。
+                    </p>
+                    <div class="def-points">
+                        <div class="def-point"><i>01</i><span><strong>分词（Token）</strong>：文字先被切成模型认识的“词片”，再变成数字向量。</span></div>
+                        <div class="def-point"><i>02</i><span><strong>注意力机制</strong>：模型会回头检查上文哪些词和当前最相关，把重点放在它们身上。</span></div>
+                        <div class="def-point"><i>03</i><span><strong>概率采样</strong>：不一定选概率最高的那个词，有时也会“发挥一下”，所以同一个问题可能得到不同的回答。</span></div>
+                    </div>
+                </div>
+                <div class="gen-stack">
+                    <article class="gen-card weak reveal" style="--d:.1s">
+                        <div class="gc-top"><h3>它是“续写”出来的</h3><span class="tag">HOW IT WORKS</span></div>
+                        <p>它能写诗、写代码、做翻译，本质上都是“续写”。正因为它是在预测“最像样的词”，而不是在查证事实，所以有时会编出一本正经的错误答案。</p>
+                    </article>
+                    <article class="gen-card strong reveal" style="--d:.2s">
+                        <div class="gc-top"><h3>所以，记得核实</h3><span class="tag violet">USE IT RIGHT</span></div>
+                        <p>把大模型当成一个很会表达的助手，而不是一本字典。涉及数字、日期、人名、文献和医学建议时，请再用权威来源核对一遍。</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= 术语表 ======================= -->
+    <section id="glossary">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">05 / GLOSSARY</span>
+                <h2 class="sec-title">6 个术语，听懂 AI 新闻</h2>
+                <p class="sec-desc">点击展开，每个术语都配了中文和大白话解释。</p>
+            </div>
+
+            <div class="def-grid">
+                <div>
+                    <details class="term reveal" open>
+                        <summary>机器学习 <span class="q-en">Machine Learning</span></summary>
+                        <div class="term-body">不把规则直接写死，而是让计算机从大量数据中自动总结规律，再用这些规律对新的数据做预测或决策。</div>
+                    </details>
+                    <details class="term reveal" style="--d:.05s">
+                        <summary>深度学习 <span class="q-en">Deep Learning</span></summary>
+                        <div class="term-body">使用多层神经网络进行机器学习的一类方法。层数越多，模型越能学到从像素、字词到抽象概念的层级特征。</div>
+                    </details>
+                    <details class="term reveal" style="--d:.1s">
+                        <summary>神经网络 <span class="q-en">Neural Network</span></summary>
+                        <div class="term-body">由大量“人工神经元”连接而成的计算模型，灵感来自大脑。每个连接都有权重，训练就是调整这些权重。</div>
+                    </details>
+                </div>
+                <div>
+                    <details class="term reveal" style="--d:.05s">
+                        <summary>大语言模型 <span class="q-en">Large Language Model，LLM</span></summary>
+                        <div class="term-body">在超大规模文本上训练的神经网络，参数动辄数百亿，通过预测下一个词来理解和生成语言。</div>
+                    </details>
+                    <details class="term reveal" style="--d:.1s">
+                        <summary>生成式 AI <span class="q-en">Generative AI</span></summary>
+                        <div class="term-body">能够根据提示“生成”新内容的 AI，包括文字、图片、音频、视频和代码等，与只做分类判断的“判别式 AI”相区别。</div>
+                    </details>
+                    <details class="term reveal" style="--d:.15s">
+                        <summary>AI 幻觉 <span class="q-en">AI Hallucination</span></summary>
+                        <div class="term-body">AI 一本正经地说出错误或无中生有的信息。它本质上是语言模型在“编得像真的”，并不代表事实，所以重要信息要核实。</div>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================= CTA ======================= -->
+    <section class="tight">
+        <div class="wrap">
+            <div class="cta-band reveal">
+                <span class="eyebrow" style="justify-content:center">NEXT</span>
+                <h2>原理看懂了，去看看 AI 都在哪儿工作</h2>
+                <p>医疗、教育、交通、艺术、农业、环保——6 个领域的 12 个真实应用，还可以顺手“生成”一张属于你的 AI 艺术画。</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="applications.html">去 AI 应用 <span class="arr">→</span></a>
+                    <a class="btn btn-ghost" href="quiz.html">先做个小测验</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <div class="footer-brand">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2v6M12 16v6M2 12h6M16 12h6M5.6 5.6l3.8 3.8M14.6 14.6l3.8 3.8M18.4 5.6l-3.8 3.8M9.4 14.6l-3.8 3.8" stroke="#041021" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="3" fill="#041021"/>
+                    </svg>
+                </span>
+                <span class="brand-text"><b>智启<span>AI</span></b><small>人工智能科普站</small></span>
+            </a>
+            <p>把人工智能讲清楚：它从哪来、怎么学会、用在哪，以及它还不擅长什么。</p>
+            <div class="footer-badges">
+                <span>纯手写 HTML5</span><span>零第三方库</span><span>原创素材</span>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>站点导航</h4>
+            <a href="index.html">首页</a>
+            <a href="principle.html">AI 原理</a>
+            <a href="applications.html">AI 应用</a>
+            <a href="quiz.html">认知测验</a>
+            <a href="about.html">关于本站</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>本页内容</h4>
+            <a href="#factors">AI 三要素</a>
+            <a href="#neuron">🧠 神经元实验室</a>
+            <a href="#network">🕸️ 神经网络结构图</a>
+            <a href="#llm">下一个词预测器</a>
+            <a href="#glossary">术语表</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>关于本站</h4>
+            <p>《HTML5 网页设计》课程期末作业<br>主题：AI 科普专题<br>作者：陈心渝 · 移动1班 · 2535130113</p>
+        </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+        <span>© <span id="year">2026</span> 智启 AI · 人工智能科普站</span>
+        <span>科普内容仅供学习交流，不构成专业建议</span>
+    </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+</body>
+</html>
