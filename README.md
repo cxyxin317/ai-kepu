@@ -8,11 +8,16 @@
 
 > 2026-12-24 更新：首页新增「主流大模型图鉴」（OpenAI / Claude / Gemini / DeepSeek + 国产新势力）；科普短片配上正版背景音乐《Faded Light》— Pylot；测验新增第 6 题；补充 SEO 元信息与 `sitemap.xml`、`robots.txt`；答辩讲稿已移出网站目录，作为单独的答辩材料提交。
 
+**在线访问（任何网络、任意浏览器 / 手机均可打开）：<https://cxyxin317.github.io/ai-kepu/>**  
+源码仓库：<https://github.com/cxyxin317/ai-kepu>（GitHub Pages 自动构建，改完 push 到 `main` 约 1 分钟生效）
+
 ---
 
 ## 一、怎么打开
 
-直接双击 `index.html`，用 Chrome / Edge 打开即可，**不需要服务器、不需要联网**。
+**方式一（推荐）：直接访问在线地址 <https://cxyxin317.github.io/ai-kepu/>**，手机、平板、任意电脑的任意浏览器都能打开，不需要装任何东西。
+
+**方式二（离线）：** 直接双击 `index.html`，用 Chrome / Edge 打开即可，**不需要服务器、不需要联网**。
 
 > 页面之间用相对路径互相跳转；整个 `ai-kepu` 文件夹一起拷贝才能正常显示。
 
